@@ -1,0 +1,12 @@
+### Why PostgreSQL?
+A port to another database could be done. So far there has been no need for change and the server can be quickly installed from scratch.
+### Is there any support available?
+You can use the tool and contact the author in case of some little question.
+### Long term compatibility
+The code does not depend on any special framework and a minimalist approach was pursued. The danger is in XML queries – they should be free of any SQL dialect to minimize compatibility issues.
+### How do I write the queries?
+Use a query builder, examples from the original application, or your own ingenuity. Figure out what a user in the far future might need. Use double-quote characters for the database objects to prevent any ambiguity.
+### Why not use de-normalized tables?
+They can be created as part of the configuration as additional JOINs. They could also be created in the original material – as long as you are comfortable with doing any changes in the original!
+### Is there any graphical reporting capability?
+No. Data analysis and graphical rendering need to be done by some other tool. But so far we can verify the ingested database and check our basic understanding of its structure and content using the typical queries, including the rendering of LOB objects.

@@ -31,7 +31,7 @@ More package combinations are possible but this is a typical scenario:
 * One viewer configuration package is created for one database. Nevertheless, we can use it with other databases with the same structure.
 * To prepare a viewer we configure queries in an XML file based on the template in the folder ```dbdipview/doc```, and a simple configuration file ```list.txt```. Both files are built into a dbDIPview viewer package (aka DDV).
 
-Before first use please change the permission for the package creator:
+Before the first use please change the permission for the package creator:
 
 ```
 $ cd dbdipview/packager
@@ -62,7 +62,7 @@ Usage: php menu.php OPTIONS
    -p <file>  immediately process order xml file
 
 ```
-After setting up the database and the related viewer the user can access the data via the browser. At the end, the administration allows us to deactivate the viewer and delete the restored copy of the database.
+After setting up the database and the related viewer the user can access the data via the browser. In the end, the administration allows us to deactivate the viewer and delete the restored copy of the database.
 
 ### Quick start 
 We will use the test cases with prepared folder structure and viewer information. Unfortunately, they are rather complex because they are meant for regression testing. 
@@ -75,7 +75,7 @@ Scenario: Creation of an extended viewer package (DDV EXT) with database data an
 
 Areas: Queries, Use of external files as LOBs, Test of automated run with xml.
 
-After examining the contents of the ```TestAndDemo2``` folder first create an extended viewer package (DDV EXT). It will contain the data from the ```data``` folder and configuration information from the ```metdadata``` folder. The DDV EXT package will be created in the ```records/DIP0``` where it is immediatelly available for the server module.
+After examining the contents of the ```TestAndDemo2``` folder first create an extended viewer package (DDV EXT). It will contain the data from the ```data``` folder and configuration information from the ```metadata``` folder. The DDV EXT package will be created in the ```records/DIP0``` where it is immediately available for the server module.
 
 ```
 $ cd dbdipview/packager
@@ -115,7 +115,7 @@ $ php ~/dbdipview/admin/menu.php -e
 #### Test case 3
 Scenario: Creation of a viewer package (DDV) with viewer information for the tables in two SIARD packages that are both deployed to a single database. The viewer package will be stored to be used with its corresponding AIP packages with database contents.
 
-Areas: Queries, Use of BLOBs, Test of automated run with with xml.
+Areas: Queries, Use of BLOBs, Test of automated run with xml.
 
 Examine the contents of ```TestAndDemo3``` folder and then create the DDV package:
 
@@ -155,6 +155,6 @@ $php ~/dbdipview/admin/menu.php -s
 The entry point is the address http://yourHostName/dbdipview/login.htm where the user selects the desired access for one of the databases that we have just installed.
 
 User's redirection from the archive finding aid or ordering system to the dbDIPview server can be implemented in different ways:
-* URL parameter is a unique target database id,
+* the URL parameter is a unique target database id,
 * URL parameters are database and schema names, or
 * URL redirects to the selection menu where all "public" databases are available.

@@ -13,8 +13,7 @@ $ cp config.txt.template    config.txt
 $ cp confighdr.txt.template confighdr.txt
 ```
 
-
-Start the adminstrator menu for the first time and let it complete the set up:
+Start the adminstrator menu for the first time and let it complete the set up. For example:
 ```
 $ cd ~/dbdipview
 $ php admin/menu.php
@@ -47,20 +46,17 @@ The administration menu allows us to do step by step operations like:
 
 The available options are available with option -a, even though there is no need to use them in such a way:
 ```
-$ cd ~/dbdipview
-$ php admin/menu.php -a
+$ php ~/dbdipview/admin/menu.php -a
 ```
-We execute the menu options following their typical order. But different threads are possible therefore we simply choose the right one with a command option. Available threads:
+We execute the menu options following the typical order for the chosen workflow. But different workflows are possible therefore we choose the right one with a command option. Available workflows:
 ```
-$ cd ~/dbdipview
-$ php admin/menu.php -h
+$ php ~/dbdipview/admin/menu.php -h
 Usage: php menu.php OPTIONS
-   -h         this help
    -o         show order related options
    -e         show options for extended DDV package
    -s         show SIARD related options
    -p <file>  immediately process order xml file
-
+   ...
 ```
 After setting up the database and the related viewer the user can access the data via the browser. In the end, the administration allows us to deactivate the viewer and delete the restored copy of the database.
 

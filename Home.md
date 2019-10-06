@@ -27,7 +27,7 @@ One of the alternative solutions is to store these queries in a way that will en
 * In a reading room environment, restore the database by deploying the database preservation package to a database management system (DBMS).
 * Activate the viewer package. More than one database can be activated and handled by the same tool in a DBMS - the user simply selects the target database.
 * As a consequence, the user gets access to a list of configured reports for a selected database. For each report a menu is available where search terms can be entered in different forms and combinations (basic AND, OR, NOT). Also, drop-down menus with table data can be used with the possibility of multiple selections, as well as inline help for a specific input field. 
-* In the results pane, for a single report output of one or more different queries is displayed, and each is preceded by a title and a subtitle (or short explanation text). User may sort the lines based on a selected column and columns may also be removed. It is possible to link a column value as a parameter to another report. 
+* In the results pane, for a single report output of one or more different queries is displayed, and each is preceded by a title and a subtitle (or short explanation text). Users may sort the lines based on a selected column and columns may also be removed. It is possible to link a column value as a parameter to another report. The data can be exported as a CSV file for further analysis and graphical representation in a spreadsheet program.
 
 ## The Benefits
 * PHP code of the viewer module can be modified if the technology changes
@@ -41,4 +41,4 @@ One of the alternative solutions is to store these queries in a way that will en
 * Simple technology minimizes the dependencies and increases supportability for long-term use
 * GUI translations are possible
 * Database restoration using SIARD format is possible with the tool
-* Restoration using CSV/TSV content is also possible as an alternative (here the content and access information are in the same package)
+* Restoration using CSV content and/or referenced computer files is also possible as an alternative (here the content and access information can be in the same package)

@@ -6,7 +6,7 @@ dbDIPview provides parallel access to multiple archived databases for a non-tech
 - automatic deployment of the database packages (data objects) and related access packages 
 - access mechanism to the database via a browser menu with report selection and search screen for a selected database that mimics the original application. 
 
-Before export from the original environment into SIARD format is started, no modification of the data is needed (de-normalization, additional views, etc.). This is important when we want to maintain data integrity. As the next step, when a database package is being ingested by the archives, an expert needs to validate it. In the process, queries are manually prepared to show the content of the tables, and also serve as proof that the information is well understood and described in the archives. The queries are stored in long-term storage as an access package for a related database AIP and thus enable future users to search in the database using the typical (parameterized) searches. Finally, when access is requested by the end-user, the archivist deploys the archived database. Now the user can use the menu to access the information without the assistance of an expert. 
+Before export from the original environment into SIARD format is started, no modification of the data is needed (de-normalization, additional views, etc.). This is important when we want to maintain data integrity. As the next step, when a database package is being ingested by the archives, an expert needs to validate it. In the process, queries are manually prepared to show the content of the tables, and also serve as proof that the information is well understood and described in the archives. After the ingest, the queries are stored in long-term storage as an access package for a related database AIP and thus enable future users to search in the database using the typical (parameterized) searches. Finally, when access is requested by the end-user, the archivist deploys the archived database and the access package. Now the user can use the menu to access the information without the assistance of an expert. 
 
 
 ## The Problem Statement and Motivation
@@ -20,8 +20,8 @@ One of the alternative solutions is to store these queries in a way that will en
 ### Preparation
 * Export data from the database and create a preservation package. This is usually done by the creator (or maintainer).
 * When the database content is delivered to the archives as a Submission Information Package (SIP), the typical goal and use of the data by the future user will be defined. The starting point here is the information from the creator combined with available documentation.
-* Prepare the SQL queries as part of the validation of the content in the package. In the process, we test the quality and usability of the data when they are received in the archives. The queries are stored in an XML file.
-* Create an additional package with information on how to access the data - "enabling configuration package". Both packages are using the same schema name. 
+* Prepare the SQL queries as part of the validation of the content in the package. In the process, we test the quality and usability of the data when they are received in the archives. The queries are stored in an XML file, together with other settings.
+* Create an additional access package with information on how to access the data. Both packages are using the same schema names. 
 * When the acceptance testing is completed, the packages are stored for future use - with no need for involvement of a database expert.
 ### Use
 * In a reading room environment, restore the database by deploying the database preservation package to a database management system (DBMS).
@@ -38,7 +38,7 @@ One of the alternative solutions is to store these queries in a way that will en
 * User-friendly reports
 * It is possible to combine and link the results (i.e. jump from one report to another one with detailed information)
 * Links to external files are possible from column data
-* Simple technology minimizes the dependencies and increases supportability for long-term use
+* Simple technology minimizes the dependencies and increases technical robustness and supportability for long-term use
 * GUI translations are possible
 * Database restoration using SIARD format is possible with the tool
 * Restoration using CSV content and/or referenced computer files is also possible as an alternative (here the content and access information can be in the same package)

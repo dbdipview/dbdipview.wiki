@@ -3,7 +3,7 @@ Condensed description of preparing the dedicated server: install linux (Ubuntu 1
 
 Now edit ```configa.txt``` and set values for: DBADMINUSER, PGPASSWORD, JAR.
 ```
-$ cd ~/dbdipview/admin/
+$ cd ~/dbdipview/admin
 $ cp configa.txt.template configa.txt
 ```
 Edit ```config.txt``` and ```confighdr.txt``` and set values for userName and password:
@@ -25,15 +25,15 @@ Initialization. Creating: /home/ddv/dbdipview/records/DIP0unpacked/
 ```
 
 ### Creation of a dbDIPview package
-More package combinations are possible but this is a typical scenario:
+More package combinations are possible for a single access but this is a typical scenario:
 
 * One viewer configuration package is created for one database. Nevertheless, we can use it with other databases with the same structure.
-* To prepare a viewer we configure queries in an XML file based on the template in the folder ```dbdipview/doc```, and a simple configuration file ```list.txt```. Both files are built into a dbDIPview viewer package (aka DDV).
+* To prepare a viewer we configure queries in an XML file based on the template in the folder ```dbdipview/doc```, and a configuration file ```list.txt```. Both files are built into a dbDIPview viewer package (aka DDV).
 
 Before the first use please change the permission for the package creator:
 
 ```
-$ cd dbdipview/packager
+$ cd ~/dbdipview/packager
 $ chmod +x createPackage.sh
 ```
 
@@ -60,21 +60,21 @@ Usage: php menu.php OPTIONS
 ```
 After setting up the database and the related viewer the user can access the data via the browser. In the end, the administration allows us to deactivate the viewer and delete the restored copy of the database.
 
-### Quick start 
-We will use the test cases with prepared folder structure and viewer information. Unfortunately, they are rather complex because they are meant for regression testing. 
+### Quickstart 
+We will use the test cases with prepared folder structure and viewer information. They are rather complex because they are meant for regression testing. 
 
 #### Test case 1
 This one is reserved for you.
 
 #### Test case 2
-Scenario: Creation of an extended viewer package (DDV EXT) with database data and viewer information. Because the database data will be stored in this package, no corresponding SIARD package will exist in the long-term storage.
+Scenario: Creation of an extended viewer package (DDV EXT) with database data and viewer information. Because the database data will be stored in this package, there is no corresponding SIARD package.
 
-Areas: Queries, Use of external files as LOBs, Test of automated run with xml.
+Areas: Queries, use of external files as LOBs, a test of automated run with XML.
 
 After examining the contents of the ```TestAndDemo2``` folder first create an extended viewer package (DDV EXT). It will contain the data from the ```data``` folder and configuration information from the ```metadata``` folder. The DDV EXT package will be created in the ```records/DIP0``` where it is immediately available for the server module.
 
 ```
-$ cd dbdipview/packager
+$ cd ~/dbdipview/packager
 $ ./createPackage.sh ~/dbdipview/testing/TestAndDemo2 \
                      ~/dbdipview/records/DIP0/ TestAndDemo2
 ```
@@ -111,9 +111,9 @@ $ php ~/dbdipview/admin/menu.php -e
 #### Test case 3
 Scenario: Creation of a viewer package (DDV) with viewer information for the tables in two SIARD packages that are both deployed to a single database. The viewer package will be stored to be used with its corresponding AIP packages with database contents.
 
-Areas: Queries, Use of BLOBs, Test of automated run with xml.
+Areas: Queries, use of BLOBs, a test of automated run with an order XML file.
 
-Examine the contents of ```TestAndDemo3``` folder and then create the DDV package:
+Examine the contents of ```TestAndDemo3``` folder and then create the DDV package with representation information:
 
 ```
 $ ./createPackage.sh ~/dbdipview/testing/TestAndDemo3 \
@@ -152,5 +152,4 @@ The entry point is the address http://yourHostName/dbdipview/login.htm where the
 
 User's redirection from the archive finding aid or ordering system to the dbDIPview server can be implemented in different ways:
 * the URL parameter is a unique target database id,
-* URL parameters are database and schema names, or
-* URL redirects to the selection menu where all "public" databases are available.
+* URL redirects to the selection menu where all "public" databases are available through a drop-down menu.

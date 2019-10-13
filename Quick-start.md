@@ -1,12 +1,12 @@
 ### First Installation
-Condensed description of preparing the dedicated server: install linux (Ubuntu 18.04 LTS), Apache2, php, postgreSQL, openjdk-8-jre; set up: pg_hba.conf, apache2.conf, postgresql.conf; prepare two postgres accounts: admin user and a read-only user (ddvreader); download dbDIPview ZIP from github and extract it on the target server; take care about apache DocumentRoot (dbdipview/www).
+Condensed description of preparing the dedicated server: install linux (Ubuntu 18.04 LTS), Apache2, php, postgreSQL, openjdk-8-jre; set up: pg_hba.conf, apache2.conf, postgresql.conf; create two database accounts: administrator (e.g. postgres) and end-user (e.g. ddvreader); download dbDIPview ZIP from github and extract it on the target server; set Apache DocumentRoot (dbdipview/www).
 
-Now edit ```configa.txt``` and set values for: DBADMINUSER, PGPASSWORD, JAR.
+Now open ```configa.txt``` and set the database administrator and DBPTK version for the administration module:
 ```
 $ cd ~/dbdipview/admin
 $ cp configa.txt.template configa.txt
 ```
-Edit ```config.txt``` and ```confighdr.txt``` and set values for userName and password:
+Edit ```config.txt``` and ```confighdr.txt``` and set the read-only end-user for the access module:
 ```
 $ cd ~/dbdipview/www
 $ cp config.txt.template    config.txt
@@ -51,16 +51,16 @@ $ php ~/dbdipview/admin/menu.php -a
 We execute the menu options following the typical order for the chosen workflow. But different workflows are possible therefore we choose the right one with a command option. Available workflows:
 ```
 $ php ~/dbdipview/admin/menu.php -h
-Usage: php menu.php OPTIONS
+Usage: php menu.php [OPTIONS]
    -o         show order related options
    -e         show options for extended DDV package
    -s         show SIARD related options
-   -p <file>  immediately process order xml file
+   -p <file>  deploy an order XML file
    ...
 ```
 After setting up the database and the related viewer the user can access the data via the browser. In the end, the administration allows us to deactivate the viewer and delete the restored copy of the database.
 
-### Quickstart 
+### Two examples 
 We will use the test cases with prepared folder structure and viewer information. They are rather complex because they are meant for regression testing. 
 
 #### Test case 1
@@ -86,13 +86,13 @@ $ cp ~/dbdipview/testing/TestAndDemo2/package/order* \
 ```
 Now we are ready to deploy the DDV EXT package with the administrator menu.
 
-Method 1:
+##### Method 1:
 Quick installation is done with a single command:
 
 ```
 $ php ~/dbdipview/admin/menu.php -p order_TestAndDemo2.xml
 ```
-Method 2: 
+##### Method 2: 
 Manual installation is mainly used for testing the new packages step by step. In the stage of preparing a new package, it is convenient to have some control and feedback:
 
 ```
@@ -128,13 +128,13 @@ $ cp ~/dbdipview/testing/TestAndDemo3/package/order* \
 ```
 Now we start deployment with the administrator menu.
 
-Method 1:
+##### Method 1:
 Quick installation
 ```
 $ php ~/dbdipview/admin/menu.php -p order_TestAndDemo3.xml
 ```
-Method 2: 
-Manual installation, mainly used for testing the packages step by step. Here: we have two SIARD files and a related DDV package.
+##### Method 2: 
+Manual installation. Here we have two SIARD files and a related DDV package.
 ```
 $php ~/dbdipview/admin/menu.php -s
  dbDIPview administration tool 
@@ -150,6 +150,6 @@ $php ~/dbdipview/admin/menu.php -s
 ### User Access
 The entry point is the address http://yourHostName/dbdipview/login.htm where the user selects the desired access for one of the databases that we have just installed.
 
-User's redirection from the archive finding aid or ordering system to the dbDIPview server can be implemented in different ways:
+User's redirection from the archive finding aid or ordering system to the dbDIPview server can be implemented in two ways:
 * the URL parameter is a unique target database id,
 * URL redirects to the selection menu where all "public" databases are available through a drop-down menu.

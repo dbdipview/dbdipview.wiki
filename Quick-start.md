@@ -13,7 +13,7 @@ $ cp config.txt.template    config.txt
 $ cp confighdr.txt.template confighdr.txt
 ```
 
-Start the adminstrator menu for the first time and let it complete the set up. For example:
+Start the administrator menu for the first time and let it complete the set up. For example:
 ```
 $ cd ~/dbdipview
 $ php admin/menu.php

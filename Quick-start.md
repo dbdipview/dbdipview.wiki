@@ -71,14 +71,14 @@ Scenario: Creation of an extended viewer package (DDV EXT) with database data an
 
 Areas: Queries, use of external files as LOBs, a test of automated run with XML.
 
-After examining the contents of the ```TestAndDemo2``` folder first create an extended viewer package (DDV EXT). It will contain the data from the ```data``` folder and configuration information from the ```metadata``` folder. The DDV EXT package will be created in the ```records/DIP0``` where it is immediately available for the server module.
+After examining the contents of the ```TestAndDemo2``` folder we will first create an extended viewer package (DDV EXT). It will contain the data from the ```data``` folder and configuration information from the ```metadata``` folder. The DDV EXT package will be created in the ```records/DIP0``` where it is immediately available for the server module:
 
 ```
 $ cd ~/dbdipview/packager
 $ ./createPackage.sh ~/dbdipview/testing/TestAndDemo2 \
                      ~/dbdipview/records/DIP0/ TestAndDemo2
 ```
-We need to copy the optional order file into the DIP0 folder.
+The optional order file for this example is already prepared and we will copy it into the DIP0 folder:
 
 ```
 $ cp ~/dbdipview/testing/TestAndDemo2/package/order* \
@@ -87,7 +87,7 @@ $ cp ~/dbdipview/testing/TestAndDemo2/package/order* \
 Now we are ready to deploy the DDV EXT package with the administrator menu.
 
 ##### Method 1:
-Quick installation is done with a single command:
+In case we have automated order processing in place, at a certain stage, the content of the AIP will be prepared for deployment as a database DIP. An additional file should be created at this stage in order to enable the next one - quick installation with a single command, like in this example:
 
 ```
 $ php ~/dbdipview/admin/menu.php -p order_TestAndDemo2.xml

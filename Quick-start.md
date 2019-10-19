@@ -134,7 +134,7 @@ Quick installation
 $ php ~/dbdipview/admin/menu.php -p order_TestAndDemo3.xml
 ```
 ##### Method 2: 
-Manual installation. Here we have two SIARD files and a related DDV package.
+Manual installation. Here we have two SIARD files and a related DDV package therefore we will execute all these steps in a row, but (p, s) will be executed twice:
 ```
 $php ~/dbdipview/admin/menu.php -s
  dbDIPview administration tool 

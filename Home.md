@@ -36,8 +36,8 @@ One of the alternative solutions is to store these queries in a way that will en
 * The quality of the ingested data can be tested during the ingest process
 * No further expert involvement is needed for future use of the content
 * Configurable interface enables mimicking the reporting part of the original application
-* End-user friendly
-* GUI translations are possible
+* Archival personnel friendly with the possibility of unattended deployment
+* End-user friendly browser user interface
 * It is possible to combine and link the results (i.e. jump from one report to another one with detailed information)
 * Links to external files are possible from column data
 * Database restoration using SIARD format is possible with the tool

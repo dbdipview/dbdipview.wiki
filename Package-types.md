@@ -29,9 +29,8 @@ optional: redacting information
 viewer information (for SIARD or EXT DDV based databases)  
 
 #### Some examples of combinations:
-* SIARD package + DDV package (with viewer info)
-* EXT DDV package (contains everything)
+* EXT DDV package (contains everything) (see TestAndDemo2)
 * EXT DDV package (contains everything) + DDV package (contains latest viewer)
+* SIARD package + DDV package (with viewer info)
 * SIARD package + EXT DDV package (e.g. with external files)
-* EXT DDV package (including external files) (see TestAndDemo2)
 * Two SIARD packages + DDV package (see TestAndDemo3)

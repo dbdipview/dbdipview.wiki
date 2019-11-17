@@ -1,4 +1,4 @@
-More packages can be prepared and used together in a combination. To deploy them, we can use the Order XML configuration file, or select them manually in the administration menu. The target database name is defined at installation, but schema names are fixed and are part of structure definitions.
+More packages can be prepared and used together in a combination in order to create a database Dissemination Information Package (DIP). In the process, we can use the Order XML configuration file, or select the packages manually in the administration menu. The target database name is defined at installation, but schema names are fixed and are part of structure definitions.
 
 #### Package type: SIARD
 * file extension: .siard

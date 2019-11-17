@@ -2,7 +2,7 @@
 
 dbDIPview provides parallel access to multiple archived databases for non-technical end-users. It offers a way to configure and store access information based on queries, written in pure (portable) SQL and stored in XML. It deals with 
 
-- packaging representation information 
+- representation information 
 - automatic deployment of database packages (data objects) and related access packages 
 - access mechanism to the database via a browser menu with report selection and search screen for a selected database that mimics the original application. 
 

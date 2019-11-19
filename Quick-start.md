@@ -67,9 +67,9 @@ We will use the test cases with prepared folder structure and viewer information
 This one is reserved for you.
 
 #### Test case 2
-Scenario: Creation of an extended viewer package (DDV EXT) with database data and viewer information. Because the database data will be stored in this package, there is no corresponding SIARD package.
+Scenario: Creation of an extended viewer package (DDV EXT) with database data and viewer information. There is no need for a SIARD package.
 
-Areas: Queries, use of external files as LOBs, a test of automated run with XML.
+Areas: Queries, external files as LOBs, displayed as thumbnails or links, test of various CSV input files, automated run with XML, etc. 
 
 After examining the contents of the ```TestAndDemo2``` folder we will first create an extended viewer package (DDV EXT). It will contain the data from the ```data``` folder and configuration information from the ```metadata``` folder. The DDV EXT package will be created in the ```records/DIP0``` where it is immediately available for the server module:
 

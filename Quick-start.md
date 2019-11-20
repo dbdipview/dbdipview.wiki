@@ -92,6 +92,15 @@ In case we have automated order processing in place, at a certain stage, the con
 ```
 $ php ~/dbdipview/admin/menu.php -p order_TestAndDemo2.xml
 ```
+You may also choose to process the order via the menu:
+```
+$ php ~/dbdipview/admin/menu.php -o
+ dbDIPview administration tool
+ c  Show current configuration
+ os (Order) select
+ oi (Order) deploy
+ od (Order) remove
+```
 ##### Method 2: 
 Manual installation is mainly used for testing the new packages step by step. In the stage of preparing a new package, it is convenient to have some control and feedback:
 
@@ -129,12 +138,12 @@ $ cp ~/dbdipview/testing/TestAndDemo3/package/order* \
 Now we start deployment with the administrator menu.
 
 ##### Method 1:
-Quick installation
+Quick installation (as described in the previous test case):
 ```
 $ php ~/dbdipview/admin/menu.php -p order_TestAndDemo3.xml
 ```
 ##### Method 2: 
-Manual installation. Here we have two SIARD files and a related DDV package therefore we will execute all these steps in a row, but (p, s) will be executed twice:
+Manual installation. Here we have two SIARD files and a related DDV package therefore we will execute all these steps in a sequence, but commands p and s will be executed for each SIARD package. But first a dbDIPview package has to be selected as it keeps the information about which schemas need to be given the access rights. And the same package is also used for access activation.
 ```
 $php ~/dbdipview/admin/menu.php -s
  dbDIPview administration tool 

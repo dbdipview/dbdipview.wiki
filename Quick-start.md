@@ -62,10 +62,8 @@ After setting up the database and the related viewer the user can access the dat
 
 ### Two examples 
 We will use the test cases with prepared folder structure and viewer information. They are rather complex because they are meant for regression testing. 
-
 #### Test case 1
 This one is reserved for you.
-
 #### Test case 2
 Scenario: Creation of an extended viewer package (DDV EXT) with database data and viewer information. There is no need for a SIARD package.
 
@@ -85,7 +83,6 @@ $ cp ~/dbdipview/testing/TestAndDemo2/package/order* \
      ~/dbdipview/records/DIP0/
 ```
 Now we are ready to deploy the DDV EXT package with the administrator menu.
-
 ##### Method 1:
 In case we have automated order processing in place, at a certain stage, the content of the AIP will be prepared for deployment as a database DIP. An additional file should be created at this stage in order to enable the next one - quick installation with a single command, like in this example:
 
@@ -102,8 +99,7 @@ $ php ~/dbdipview/admin/menu.php -o
  od (Order) remove
 ```
 ##### Method 2: 
-Manual installation is mainly used for testing the new packages step by step. In the stage of preparing a new package, it is convenient to have some control and feedback:
-
+Manual installation is mainly used for testing the new packages step by step. In the stage of preparing a new package, it is convenient to have some control and feedback for each step. If redaction is enabled (as is the case in this example) we can trigger it before activating access.
 ```
 $ php ~/dbdipview/admin/menu.php -e
  dbDIPview administration tool 
@@ -114,9 +110,9 @@ $ php ~/dbdipview/admin/menu.php -e
  V2 (EXT) Unpack selected package
  V3 (EXT) Create empty schema
  V4 (EXT) Populate the schema tables with the data
+ 5  Redact tables
  6  Activate access
 ```
-
 #### Test case 3
 Scenario: Creation of a viewer package (DDV) with viewer information for the tables in two SIARD packages that are both deployed to a single database. The viewer package will be stored to be used with its corresponding AIP packages with database contents.
 
@@ -153,9 +149,9 @@ $php ~/dbdipview/admin/menu.php -s
  1  (dbDIPview) Select a package
  p  (SIARD) Select a package
  s  (SIARD) Deploy selected package
+ 5  Redact tables
  6  Activate access
 ```
-
 ### User Access
 The entry point is the address http://yourHostName/dbdipview/login.htm where the user selects the desired access for one of the databases that we have just installed.
 

@@ -19,8 +19,9 @@ One of the alternative solutions is to store these queries in a way that will en
 ## The Concept
 ### Preparation
 * Export data from the database and create a preservation package. This is usually done by the creator (or maintainer).
-* When database content is delivered to the archives as a Submission Information Package (SIP), the typical goal and use of the data by the future user will be defined. The starting point here is the information from the creator combined with available documentation.
+* When database content is delivered to the archives as a Submission Information Package (SIP), the typical goal and use of the data by the future user will be defined. As a starting point here use the information from the creator combined with available documentation.
 * Prepare the SQL queries as part of the validation of the content in the package. In the process, we test the quality and usability of the data when they are received in the archives. The queries are stored in an XML file, together with other settings.
+* If applicable, create an additional SQL script to redact certain table columns during deployment.
 * Create an additional access package with information on how to access the data. Both packages are referring to the same schemas. 
 * When acceptance testing is completed, the packages are stored for future use - with no need for involvement of a database expert.
 ### Use
@@ -38,7 +39,9 @@ One of the alternative solutions is to store these queries in a way that will en
 * Configurable interface enables mimicking the reporting part of the original application
 * Archival personnel friendly with the possibility of unattended deployment
 * End-user friendly browser user interface
+* Result of a query can be downloaded as a CSV file
 * It is possible to combine and link the results (i.e. jump from one report to another one with detailed information)
 * Links to external files are possible from column data
 * Database restoration using SIARD format is possible with the tool
 * Restoration using CSV content and/or referenced computer files is also possible as an alternative (here the content and access information can be in the same package)
+* Redaction of database tables can be configured as part of representation information to be carried out as part of a deployment  

@@ -15,8 +15,8 @@ $ cp confighdr.txt.template confighdr.txt
 
 Start the administrator menu for the first time and let it complete the set up. For example:
 ```
-$ cd ~/dbdipview
-$ php admin/menu.php
+$ cd ~
+$ php ~/dbdipview/admin/menu.php
 Initialization. Creating: /home/ddv/dbdipview/www/data/
 Initialization. Creating: /home/ddv/dbdipview/admin/siard/
 Initialization. Creating: /home/ddv/dbdipview/www/data/config.json

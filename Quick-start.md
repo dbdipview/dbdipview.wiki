@@ -28,14 +28,7 @@ Initialization. Creating: /home/ddv/dbdipview/records/DIP0unpacked/
 More package combinations are possible for a single access but this is a typical scenario:
 
 * One viewer configuration package is created for one database. Nevertheless, we can use it with other databases with the same structure.
-* To prepare a viewer we configure queries in an XML file based on the template in the folder ```dbdipview/doc```, and a configuration file ```list.txt```. Both files are built into a dbDIPview viewer package (aka DDV).
-
-Before the first use please change the permission for the package creator:
-
-```
-$ cd ~/dbdipview/packager
-$ chmod +x createPackage.sh
-```
+* To prepare a viewer we have to configure queries in an XML file based on the template in the folder ```dbdipview/doc```, and a configuration file ```list.txt```. Both files are built into a dbDIPview viewer package (aka DDV).
 
 ### Deployment of a single database
 The administration menu allows us to do step by step operations like:
@@ -72,9 +65,8 @@ Areas: Queries, external files as LOBs, displayed as thumbnails or links, test o
 After examining the contents of the ```TestAndDemo2``` folder we will first create an extended viewer package (DDV EXT). It will contain the data from the ```data``` folder and configuration information from the ```metadata``` folder. The DDV EXT package will be created in the ```records/DIP0``` where it is immediately available for the server module:
 
 ```
-$ cd ~/dbdipview/packager
-$ ./createPackage.sh ~/dbdipview/testing/TestAndDemo2 \
-                     ~/dbdipview/records/DIP0/ TestAndDemo2
+$ php ~/dbdipview/packager/createPackage.php -s ~/dbdipview/testing/TestAndDemo2 \
+                     -t ~/dbdipview/records/DIP0 -n TestAndDemo2
 ```
 The optional order file for this example is already prepared and we will copy it into the DIP0 folder:
 
@@ -121,8 +113,8 @@ Areas: Queries, use of BLOBs, a test of automated run with an order XML file.
 Examine the contents of ```TestAndDemo3``` folder and then create the DDV package with representation information:
 
 ```
-$ ./createPackage.sh ~/dbdipview/testing/TestAndDemo3 \
-                     ~/dbdipview/records/DIP0/ TestAndDemo3
+$ php ~/dbdipview/packager/createPackage.php -s ~/dbdipview/testing/TestAndDemo3 \
+                     -t ~/dbdipview/records/DIP0 -n TestAndDemo3
 ```
 Copy the packages into the DIP0 folder. Also the SIARD packages are copied there.
 ```

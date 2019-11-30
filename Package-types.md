@@ -3,35 +3,38 @@ More packages can be used together in a combination in order to create a databas
 #### Package type: SIARD
 * File extension:  
 .siard
-* The number of packages:  
-0..N  
+* Number of packages:  
+0 (not needed if EXT DDV is used for database data)  
+N (alone or in combination with EXT DDV)   
 * Contains:  
 table structure  
-optional: table data
+(optional) table data
 * Created by: SIARD tools (e.g. DBPTK, SIARD Suite)
 
 #### Package type: EXT DDV - extended dbDIPview package
 * File extension:  
 .tar.gz  
-* The number of packages:  
-0..N  
+* Number of packages:  
+0 (not needed with SIARD and DDV pair)  
+N (alone or in combination with SIARD or DDV) 
 * Contains:  
-optional: table structure  
-optional: table data (e.g. if there is no SIARD available, or it would be too large)  
-optional: external files (LOBs)  
-optional: viewer information (needed if there is no DDV package)
+(optional) table structure  
+(optional) table data (e.g. if there is no SIARD available, or it would be too large)  
+(optional) external files (LOBs)  
+(optional) redacting information, views  
+(optional) viewer information (needed if there is no DDV package)
 * Created by:  
 dbDIPview administrator 
 
 #### Package type: DDV - dbDIPview viewer package 
 * File extension:  
 .zip  
-* The number of packages:  
-1 (when accompanying SIARD, or if present the viewer configuration will override the one from EXT DDV package)  
+* Number of packages:  
 0 (not needed with EXT DDV packages and the last EXT DDV package is used for activation)  
+1 (when accompanying SIARD, or if present the viewer configuration will override the one from EXT DDV package)  
 * Contains:  
 schema information (for enabling access to schemas from SIARD file)  
-optional: redacting information  
+(optional) redacting information, views  
 viewer information (for SIARD or EXT DDV based databases)
 * Created by:  
 dbDIPview administrator 

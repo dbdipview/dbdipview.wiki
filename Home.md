@@ -38,10 +38,9 @@ One of the alternative solutions is to store these queries in a way that will en
 * No further expert involvement is needed for future use of the content
 * Configurable interface enables mimicking the reporting part of the original application
 * Archival personnel friendly with the possibility of unattended deployment
-* End-user friendly browser user interface
+* Preconfigured end-user friendly browser user interface
 * Result of a query can be downloaded as a CSV file
-* It is possible to combine and link the results (i.e. jump from one report to another one with detailed information)
+* It is possible to combine and link the results, i.e. jump from one report to another one with detailed information
 * Links to external files are possible from column data
-* Database restoration using SIARD format is possible with the tool
-* Restoration using CSV content and/or referenced computer files is also possible as an alternative (here the content and access information can be in the same package)
-* Redaction of database tables can be configured as part of representation information to be carried out as part of a deployment  
+* Database restoration can be done from SIARD files (via external tool) or from CSV
+* Redaction of database tables can be configured as part of representation information to be carried out during deployment

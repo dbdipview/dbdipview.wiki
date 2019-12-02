@@ -1,4 +1,4 @@
-More packages can be used together in a combination in order to create a database Dissemination Information Package (DIP). The typical use would consist of a SIARD and a DDV package, but different combinations are possible as shown below. In the process, we can use the Order XML configuration file, or select the packages manually in the administration menu. The target database name is defined at installation, but schema names are fixed and are part of structure definitions.
+More packages can be used together in a combination to create a database Dissemination Information Package (DIP). The typical use would consist of a SIARD and a DDV package, but different combinations are possible, as shown below. In the process, we can use the Order XML configuration file, or select the packages manually in the administration menu. We define the target database name at installation, but schema names are fixed and are part of structure definitions.
 
 #### Package type: SIARD
 * File extension:  
@@ -40,8 +40,11 @@ viewer information (for SIARD or EXT DDV based databases)
 dbDIPview administrator 
 
 #### Some examples of combinations:
+The first scenario is a typical one, but there may be a need for some other as well:
+* SIARD package + DDV package (with viewer info)
+* More SIARD packages + DDV package (see TestAndDemo3)
 * EXT DDV package (contains everything) (see TestAndDemo2)
 * EXT DDV package (contains everything) + DDV package (contains updated viewer)
-* SIARD package + DDV package (with viewer info)
 * SIARD package + EXT DDV package (e.g. with external files)
-* More SIARD packages + DDV package (see TestAndDemo3)
+* SIARD package (configuration only) + EXT DDV package (with table contents) (see TestAndDemo4)
+* SIARD package + EXT DDV package + DDV (with updated viewer) (see TestAndDemo5)

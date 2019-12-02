@@ -25,10 +25,10 @@ Initialization. Creating: /home/ddv/dbdipview/records/DIP0unpacked/
 ```
 
 ### Creation of a dbDIPview package
-More package combinations are possible for a single access but this is a typical scenario:
+More package combinations are possible for single access, but this is a typical scenario:
 
 * One viewer configuration package is created for one database. Nevertheless, we can use it with other databases with the same structure.
-* To prepare a viewer we have to configure queries in an XML file based on the template in the folder ```dbdipview/doc```, and a configuration file ```list.txt```. Both files are built into a dbDIPview viewer package (aka DDV).
+* To prepare a viewer, we have to configure ```queries.xml``` based on the template in the folder ```dbdipview/packager```, and a configuration file ```list.txt```. Both files are stored in a dbDIPview viewer package (aka DDV).
 
 ### Deployment of a single database
 The administration menu allows us to do step by step operations like:
@@ -41,7 +41,7 @@ The available options are available with option -a, even though there is no need
 ```
 $ php ~/dbdipview/admin/menu.php -a
 ```
-We execute the menu options following the typical order for the chosen workflow. But different workflows are possible therefore we choose the right one with a command option. Available workflows:
+We execute the menu options following the chosen workflow. But different workflows are possible. Therefore we choose the right one with a command option. Available workflows:
 ```
 $ php ~/dbdipview/admin/menu.php -h
 Usage: php menu.php [OPTIONS]
@@ -51,24 +51,24 @@ Usage: php menu.php [OPTIONS]
    -p <file>  deploy an order XML file
    ...
 ```
-After setting up the database and the related viewer the user can access the data via the browser. In the end, the administration allows us to deactivate the viewer and delete the restored copy of the database.
+After setting up the database and the related viewer, the user can access the data via the browser. In the end, the administration allows us to deactivate the viewer and delete the restored copy of the database.
 
-### Two examples 
-We will use the test cases with prepared folder structure and viewer information. They are rather complex because they are meant for regression testing. 
+### Examples 
+We use the test cases with prepared folder structure and viewer information. They are rather complex because their main purpose is regression testing. 
 #### Test case 1
 This one is reserved for you.
 #### Test case 2
 Scenario: Creation of an extended viewer package (DDV EXT) with database data and viewer information. There is no need for a SIARD package.
 
-Areas: Queries, external files as LOBs, displayed as thumbnails or links, test of various CSV input files, automated run with XML, etc. 
+Areas: Queries, external files as LOBs, displayed as thumbnails or links, a test of various CSV input files, automated run with XML. 
 
-After examining the contents of the ```TestAndDemo2``` folder we will first create an extended viewer package (DDV EXT). It will contain the data from the ```data``` folder and configuration information from the ```metadata``` folder. The DDV EXT package will be created in the ```records/DIP0``` where it is immediately available for the server module:
+After examining the contents of the ```TestAndDemo2``` folder, we first create an extended viewer package (DDV EXT). It contains the data from the ```data``` folder and configuration information from the ```metadata``` folder. As a target folder, we use  ```records/DIP0``` where the DDV EXT package is immediately available for the server module:
 
 ```
 $ php ~/dbdipview/packager/createPackage.php -s ~/dbdipview/testing/TestAndDemo2 \
                      -t ~/dbdipview/records/DIP0 -n TestAndDemo2
 ```
-The optional order file for this example is already prepared and we will copy it into the DIP0 folder:
+The optional order file for this example is already prepared and we copy it into the DIP0 folder:
 
 ```
 $ cp ~/dbdipview/testing/TestAndDemo2/package/order* \
@@ -76,7 +76,7 @@ $ cp ~/dbdipview/testing/TestAndDemo2/package/order* \
 ```
 Now we are ready to deploy the DDV EXT package with the administrator menu.
 ##### Method 1:
-In case we have automated order processing in place, at a certain stage, the content of the AIP will be prepared for deployment as a database DIP. An additional file should be created at this stage in order to enable the next one - quick installation with a single command, like in this example:
+In case we have automated order processing in place, at a certain stage, the content of the AIP is made available for deployment as a database DIP. An additional file should be created at this stage to enable quick installation with a single command, like in this example:
 
 ```
 $ php ~/dbdipview/admin/menu.php -p order_TestAndDemo2.xml
@@ -91,7 +91,7 @@ $ php ~/dbdipview/admin/menu.php -o
  od (Order) remove
 ```
 ##### Method 2: 
-Manual installation is mainly used for testing the new packages step by step. In the stage of preparing a new package, it is convenient to have some control and feedback for each step. If redaction is enabled (as is the case in this example) we can trigger it before activating access.
+We mainly use the manual installation for testing the new packages step by step. In the stage of preparing a new package, it is convenient to have some control and feedback for each step. If redaction is enabled (as is the case in this example), we can trigger it before activating access.
 ```
 $ php ~/dbdipview/admin/menu.php -e
  dbDIPview administration tool 
@@ -106,7 +106,7 @@ $ php ~/dbdipview/admin/menu.php -e
  6  Activate access
 ```
 #### Test case 3
-Scenario: Creation of a viewer package (DDV) with viewer information for the tables in two SIARD packages that are both deployed to a single database. The viewer package will be stored to be used with its corresponding AIP packages with database contents.
+Scenario: We have two SIARD packages that are both deployed to a single database. Also, we create a viewer package (DDV) with viewer information to be used with its corresponding AIP packages with database contents.
 
 Areas: Queries, use of BLOBs, a test of automated run with an order XML file.
 
@@ -131,7 +131,7 @@ Quick installation (as described in the previous test case):
 $ php ~/dbdipview/admin/menu.php -p order_TestAndDemo3.xml
 ```
 ##### Method 2: 
-Manual installation. Here we have two SIARD files and a related DDV package therefore we will execute all these steps in a sequence, but commands p and s will be executed for each SIARD package. But first a dbDIPview package has to be selected as it keeps the information about which schemas need to be given the access rights. And the same package is also used for access activation.
+Manual installation. Here we have two SIARD files and a related DDV package. We execute all these steps in a sequence. Note that commands p and s are executed for each SIARD package. But first, a dbDIPview package has to be selected as it keeps the information about which schemas need to be granted the access rights. And the same package is also used for access activation.
 ```
 $php ~/dbdipview/admin/menu.php -s
  dbDIPview administration tool 
@@ -144,6 +144,20 @@ $php ~/dbdipview/admin/menu.php -s
  5  Redact tables
  6  Activate access
 ```
+#### Test case 4
+Scenario: The SIARD package contains only the structure of the database. The table content is in the EXT DDV package in CSV files.
+
+Areas: Combinations of packages, empty SIARD, a test of automated run with an order XML file.
+
+Examine the contents of ```TestAndDemo4``` folder and then create the EXT DDV package with table content and representation information. Follow the same steps as in previous test cases. Use arrows for navigation between commands. With an order file, the activation is simple. When we use the administrator menu, we must select and unpack the EXT DDV package, then select and deploy a SIARD package, and then upload the table content from EXT DDV. Before the activation, we can select the redaction.
+
+#### Test case 5
+Scenario: Similar to the previous test case 4. Let's assume the packages as stored on the WORM device. Later we decide to update the viewer information. We do not change the original AIP, and we create a DDV package with updated queries.
+
+Areas: Combinations of packages, a test of automated run with an order XML file.
+
+Examine the contents of ```TestAndDemo5``` folder and then create the DDV package with representation information. Follow the same steps as in previous test cases.
+
 ### User Access
 The entry point is the address http://yourHostName/dbdipview/login.htm where the user selects the desired access for one of the databases that we have just installed.
 

@@ -62,7 +62,7 @@ Scenario: Creation of an extended viewer package (DDV EXT) with database data an
 
 Areas: Queries, external files as LOBs, displayed as thumbnails or links, a test of various CSV input files, automated run with XML. 
 
-After examining the contents of the ```TestAndDemo2``` folder, we first create an extended viewer package (DDV EXT). It contains the data from the ```data``` folder and configuration information from the ```metadata``` folder. As a target folder, we use  ```records/DIP0``` where the DDV EXT package is immediately available for the server module:
+After examining the contents of the ```TestAndDemo2``` folder, we first build an extended viewer package (DDV EXT). It contains the data from the ```data``` folder and configuration information from the ```metadata``` folder. As a target folder, we use  ```records/DIP0``` where the DDV EXT package is immediately available for the server module:
 
 ```
 $ php ~/dbdipview/packager/createPackage.php -s ~/dbdipview/testing/TestAndDemo2 \
@@ -110,7 +110,7 @@ Scenario: We have two SIARD packages that are both deployed to a single database
 
 Areas: Queries, use of BLOBs, a test of automated run with an order XML file.
 
-Examine the contents of ```TestAndDemo3``` folder and then create the DDV package with representation information:
+Examine the contents of ```TestAndDemo3``` folder and then build the DDV package with representation information:
 
 ```
 $ php ~/dbdipview/packager/createPackage.php -s ~/dbdipview/testing/TestAndDemo3 \
@@ -149,14 +149,14 @@ Scenario: The SIARD package contains only the structure of the database. The tab
 
 Areas: Combinations of packages, empty SIARD, large tables stored as CSV files, a test of automated run with an order XML file.
 
-Examine the contents of ```TestAndDemo4``` folder and then create the EXT DDV package with table content and representation information. Follow the same steps as in previous test cases. Use arrows for navigation between commands. With an order file, the activation is simple. When we use the administrator menu, we must select and unpack the EXT DDV package, then select and deploy a SIARD package, and then upload the table content from EXT DDV. Before the activation, we can select the redaction.
+Examine the contents of ```TestAndDemo4``` folder and then build the EXT DDV package with table content and representation information. Follow the same steps as in previous test cases. Use arrows for navigation between commands. With an order file, the activation is simple. When we use the administrator menu, we must select and unpack the EXT DDV package, then select and deploy a SIARD package, and then upload the table content from EXT DDV. Before the activation, we can choose the redaction.
 
 #### Test case 5
 Scenario: Similar to the previous test case 4. Let's assume the AIP as our source of the packages is stored on the WORM device. Later we decide to update the viewer information. We do not change the original AIP, and we create a DDV package with updated queries.
 
 Areas: Combinations of packages, a test of automated run with an order XML file.
 
-Examine the contents of ```TestAndDemo5``` folder and then create the DDV package with representation information. Follow the same steps as in previous test cases.
+Examine the contents of the ```TestAndDemo5``` folder and then build the DDV package with representation information. Follow the same steps as in previous test cases.
 
 ### User Access
 The entry point is the address http://yourHostName/dbdipview/login.htm where the user selects the desired access for one of the databases that we have just installed.

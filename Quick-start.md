@@ -147,12 +147,12 @@ $php ~/dbdipview/admin/menu.php -s
 #### Test case 4
 Scenario: The SIARD package contains only the structure of the database. The table content is in the EXT DDV package in CSV files.
 
-Areas: Combinations of packages, empty SIARD, a test of automated run with an order XML file.
+Areas: Combinations of packages, empty SIARD, large tables stored as CSV files, a test of automated run with an order XML file.
 
 Examine the contents of ```TestAndDemo4``` folder and then create the EXT DDV package with table content and representation information. Follow the same steps as in previous test cases. Use arrows for navigation between commands. With an order file, the activation is simple. When we use the administrator menu, we must select and unpack the EXT DDV package, then select and deploy a SIARD package, and then upload the table content from EXT DDV. Before the activation, we can select the redaction.
 
 #### Test case 5
-Scenario: Similar to the previous test case 4. Let's assume the packages as stored on the WORM device. Later we decide to update the viewer information. We do not change the original AIP, and we create a DDV package with updated queries.
+Scenario: Similar to the previous test case 4. Let's assume the AIP as our source of the packages is stored on the WORM device. Later we decide to update the viewer information. We do not change the original AIP, and we create a DDV package with updated queries.
 
 Areas: Combinations of packages, a test of automated run with an order XML file.
 

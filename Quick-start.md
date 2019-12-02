@@ -110,7 +110,7 @@ Scenario: We have two SIARD packages that are both deployed to a single database
 
 Areas: Queries, use of BLOBs, a test of automated run with an order XML file.
 
-Examine the contents of ```TestAndDemo3``` folder and then build the DDV package with representation information:
+Examine the contents of the ```TestAndDemo3``` folder and then build the DDV package with representation information:
 
 ```
 $ php ~/dbdipview/packager/createPackage.php -s ~/dbdipview/testing/TestAndDemo3 \
@@ -149,7 +149,7 @@ Scenario: The SIARD package contains only the structure of the database. The tab
 
 Areas: Combinations of packages, empty SIARD, large tables stored as CSV files, a test of automated run with an order XML file.
 
-Examine the contents of ```TestAndDemo4``` folder and then build the EXT DDV package with table content and representation information. Follow the same steps as in previous test cases. Use arrows for navigation between commands. With an order file, the activation is simple. When we use the administrator menu, we must select and unpack the EXT DDV package, then select and deploy a SIARD package, and then upload the table content from EXT DDV. Before the activation, we can choose the redaction.
+Examine the contents of the ```TestAndDemo4``` folder and then build the EXT DDV package with table content and representation information. Follow the same steps as in previous test cases. Use arrows for navigation between commands. With an order file, the activation is simple. When we use the administrator menu, we must select and unpack the EXT DDV package, then select and deploy a SIARD package, and then upload the table content from EXT DDV. Before the activation, we can choose the redaction.
 
 #### Test case 5
 Scenario: Similar to the previous test case 4. Let's assume the AIP as our source of the packages is stored on the WORM device. Later we decide to update the viewer information. We do not change the original AIP, and we create a DDV package with updated queries.

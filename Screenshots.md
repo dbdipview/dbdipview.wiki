@@ -12,11 +12,11 @@ An example of a simple search screen. The result pane appears below.
 Search with a drop-down list.
 ![Drop-down](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Search5.png)
 
-An example with external files.
-![External files](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Search2.png)
-
 Nesting reports. A link from a column initiates another report.
 ![Nested reports](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Search3.png)
 
-A different type of report. Use of BLOBs.
+An example with external files.
+![External files](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Search2.png)
+
+A different type of report. Use of BLOBs. Help screen.
 ![BLOBs](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Search4.png)

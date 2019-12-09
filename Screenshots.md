@@ -1,0 +1,22 @@
+These screenshots are a short extract from the Test and Demo environment.  
+
+Database selection. Only databases marked as public are listed.
+![Database selection](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Menu1.png)
+
+When a database is selected, a list of available queries is shown.
+![The queries](https://github.com/dbdipview/dbdipview/blob/master/docs/images/QuerySelection.png)
+
+An example of a simple search screen. The result pane appears below.
+![Report 1](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Search1.png)
+
+Search with a drop-down list.
+![Drop-down](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Search5.png)
+
+An example with external files.
+![External files](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Search2.png)
+
+Nesting reports. A link from a column initiates another report.
+![Nested reports](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Search3.png)
+
+A different type of report. Use of BLOBs.
+![BLOBs](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Search4.png)

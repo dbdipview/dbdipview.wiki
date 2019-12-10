@@ -54,7 +54,7 @@ Usage: php menu.php [OPTIONS]
 After setting up the database and the related viewer, the user can access the data via the browser. In the end, the administration allows us to deactivate the viewer and delete the restored copy of the database.
 
 ### Examples 
-We use the test cases with prepared folder structure and viewer information. They are rather complex because their main purpose is regression testing. 
+We use the regression test cases with prepared folder structure and viewer information. They are intended to test various package combinations and various features of the tool. Each test case is described in the subtitle text of the report.
 #### Test case 1
 This one is reserved for you.
 #### Test case 2

@@ -45,22 +45,26 @@ We execute the menu options following the chosen workflow. But different workflo
 ```
 $ php ~/dbdipview/admin/menu.php -h
 Usage: php menu.php [OPTIONS]
-   -o         show order related options
-   -e         show options for extended DDV package
-   -s         show SIARD related options
-   -p <file>  deploy an order XML file
+   -o         order workflow
+   -e         extended DDV package workflow
+   -s         SIARD workflow
+   -p <file>  deploy an order
+   -r <file>  remove an an order
+   -d         debug mode
    ...
 ```
 After setting up the database and the related viewer, the user can access the data via the browser. In the end, the administration allows us to deactivate the viewer and delete the restored copy of the database.
 
 ### Examples 
 We use the regression test cases with prepared folder structure and viewer information. They are intended to test various package combinations and various features of the tool. Each test case is described in the subtitle text of the report. Note that these test cases can be installed with a single command, as described et the end of this chapter.
+
 #### Test case 1
 This one is reserved for you.
+
 #### Test case 2
 Scenario: Creation of an extended viewer package (DDV EXT) with database data and viewer information. There is no need for a SIARD package.
 
-Areas: Queries, external files as LOBs, displayed as thumbnails or links, a test of various CSV input files, automated run with XML. 
+Areas: Queries, report title/subtitle, save the output as a CSV file, external files as LOBs in the file system and displayed as thumbnails or links, a test of various CSV input files, subselect with parameters, use of a view. 
 
 After examining the contents of the ```TestAndDemo2``` folder, we first build an extended viewer package (DDV EXT). It contains the data from the ```data``` folder and configuration information from the ```metadata``` folder. As a target folder, we use  ```records/DIP0``` where the DDV EXT package is immediately available for the server module:
 
@@ -75,6 +79,7 @@ $ cp ~/dbdipview/testing/TestAndDemo2/package/order* \
      ~/dbdipview/records/DIP0/
 ```
 Now we are ready to deploy the DDV EXT package with the administrator menu.
+
 ##### Method 1:
 In case we have automated order processing in place, at a certain stage, the content of the AIP is made available for deployment as a database DIP. An additional file should be created at this stage to enable quick installation with a single command, like in this example:
 
@@ -89,6 +94,7 @@ $ php ~/dbdipview/admin/menu.php -o
  os (Order) select
  oi (Order) deploy
  od (Order) remove
+ ...
 ```
 ##### Method 2: 
 We mainly use the manual installation for testing the new packages step by step. In the stage of preparing a new package, it is convenient to have some control and feedback for each step. If redaction is enabled (as is the case in this example), we can trigger it before activating access.
@@ -99,16 +105,15 @@ $ php ~/dbdipview/admin/menu.php -e
  d  Enter database container name
  0  Create a database container
  V1 (EXT) Select a package
- V2 (EXT) Unpack selected package
- V3 (EXT) Create empty schema
- V4 (EXT) Populate the schema tables with the data
+ 1  (DDV) Select a package
  5  Redact tables
  6  Activate access
+ ...
 ```
 #### Test case 3
 Scenario: We have two SIARD packages that are both deployed to a single database. Also, we create a viewer package (DDV) with viewer information to be used with its corresponding AIP packages with database contents.
 
-Areas: Queries, use of BLOBs, a test of automated run with an order XML file.
+Areas: Queries, use of search, dropdown search parameters, examples of SQL code, use of mandatory search parameters, use of BLOBs with rtf, pdf, and tiff, installation of more than one SIARD packages.
 
 Examine the contents of the ```TestAndDemo3``` folder and then build the DDV package with representation information:
 
@@ -138,30 +143,30 @@ $php ~/dbdipview/admin/menu.php -s
  c  Show current configuration
  d  Enter database container name
  0  Create a database container
- 1  (dbDIPview) Select a package
+ 1  (DDV) Select a package
  p  (SIARD) Select a package
- s  (SIARD) Deploy selected package
  5  Redact tables
  6  Activate access
+ ...
 ```
 #### Test case 4
 Scenario: The SIARD package contains only the structure of the database. The table content is in the EXT DDV package in CSV files.
 
-Areas: Combinations of packages, empty SIARD, large tables stored as CSV files, a test of automated run with an order XML file.
+Areas: Combinations of packages, empty SIARD file and tables stored as CSV files in an EXT DDV package.
 
 Examine the contents of the ```TestAndDemo4``` folder and then build the EXT DDV package with table content and representation information. Follow the same steps as in previous test cases. Use arrows for navigation between commands. With an order file, the deployment and activation are simple. When we use the administrator menu, we must select and unpack the EXT DDV package, then select and deploy a SIARD package, and then upload the table content from EXT DDV. Before the activation, we can choose the redaction.
 
 #### Test case 5
 Scenario: Similar to the previous test case 4. Let's assume the AIP as our source of the packages is stored on the WORM device. Later we decide to update the viewer information. We do not change the original AIP, and we create a DDV package with updated queries.
 
-Areas: Combinations of packages, a test of automated run with an order XML file.
+Areas: Combinations of packages, empty SIARD file and tables stored as CSV files in an EXT DDV package, and additional DDV package with updated viewer configuration.
 
 Examine the contents of the ```TestAndDemo5``` folder and then build the DDV package with representation information. Follow the same steps as in previous test cases.
 
 ### Automated installation of all test and demo cases
 All TestAndDemo databases can be installed with a single command:
 ```
-.  ~/dbdipview/testing/run/run_all.sh
+$ .  ~/dbdipview/testing/run/run_all.sh
 ```
 Now you can use the browser to use the viewer.
 

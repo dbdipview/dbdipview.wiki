@@ -54,7 +54,7 @@ Usage: php menu.php [OPTIONS]
 After setting up the database and the related viewer, the user can access the data via the browser. In the end, the administration allows us to deactivate the viewer and delete the restored copy of the database.
 
 ### Examples 
-We use the regression test cases with prepared folder structure and viewer information. They are intended to test various package combinations and various features of the tool. Each test case is described in the subtitle text of the report.
+We use the regression test cases with prepared folder structure and viewer information. They are intended to test various package combinations and various features of the tool. Each test case is described in the subtitle text of the report. Note that these test cases can be installed with a single command, as described et the end of this chapter.
 #### Test case 1
 This one is reserved for you.
 #### Test case 2
@@ -158,9 +158,14 @@ Areas: Combinations of packages, a test of automated run with an order XML file.
 
 Examine the contents of the ```TestAndDemo5``` folder and then build the DDV package with representation information. Follow the same steps as in previous test cases.
 
-### User Access
-The entry point is the address http://yourHostName/dbdipview/login.htm where the user selects the desired access for one of the databases that we have just installed.
+### Automated installation of all test and demo cases
+All TestAndDemo databases can be installed with a single command:
+```
+.  ~/dbdipview/testing/run/run_all.sh
+```
+Now you can use the browser to use the viewer.
 
-User's redirection from the archive finding aid or ordering system to the dbDIPview server can be implemented in two ways:
-* the URL parameter is a unique target database id,
-* URL redirects to the selection menu where all "public" databases are available through a drop-down menu.
+### User Access
+The entry point is the address http://yourHostName/dbdipview/login.htm where the user uses a drop-down menu to select the desired access to one of the databases that were installed with the public access.
+
+Alternatively, the user's redirection, e.g. from a web page, the archive finding aid or ordering system, to the dbDIPview server can be implemented with a unique target database id. In this case, the address is like http://yourHostName/dbdipview/login.htm?c=databaseid.

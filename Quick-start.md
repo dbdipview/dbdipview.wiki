@@ -164,11 +164,11 @@ Areas: Combinations of packages, empty SIARD file and tables stored as CSV files
 Examine the contents of the ```TestAndDemo5``` folder and then build the DDV package with representation information. Follow the same steps as in previous test cases.
 
 ### Automated installation of all test and demo cases
-All TestAndDemo databases can be installed with a single command:
+All TestAndDemo databases can be installed with a single command. First, the old databases will be deactivated and removed, then the packages will be rebuilt, then the order files will be copied into the target folder, and finally, the databases will be deployed:
 ```
 $ .  ~/dbdipview/testing/run/run_all.sh
 ```
-Now you can use the browser to use the viewer.
+Now you can use the browser to use the viewer with any of the Test And Demo databases.
 
 ### User Access
 The entry point is the address http://yourHostName/dbdipview/login.htm where the user uses a drop-down menu to select the desired access to one of the databases that were installed with the public access.

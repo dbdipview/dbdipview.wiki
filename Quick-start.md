@@ -1,7 +1,7 @@
 ### First Installation
 Condensed description of preparing the dedicated server: install linux (Ubuntu 18.04 LTS), Apache2, php, postgreSQL, openjdk-8-jre; set up: pg_hba.conf, apache2.conf, postgresql.conf; create two database accounts: administrator (e.g. postgres) and end-user (e.g. ddvreader); download dbDIPview ZIP from github and extract it on the target server; set Apache DocumentRoot (dbdipview/www).
 
-Now open ```configa.txt``` and set the database administrator and DBPTK version for the administration module:
+Now open the configuration file for the administration module ```configa.txt``` and check the folder names, set the user names and SIARD installer tool:
 ```
 $ cd ~/dbdipview/admin
 $ cp configa.txt.template configa.txt
@@ -113,7 +113,7 @@ $ php ~/dbdipview/admin/menu.php -e
 #### Test case 3
 Scenario: We have two SIARD packages that are both deployed to a single database. Also, we create a viewer package (DDV) with viewer information to be used with its corresponding AIP packages with database contents.
 
-Areas: Queries, use of search, dropdown search parameters, examples of SQL code, use of mandatory search parameters, use of BLOBs with rtf, pdf, and tiff, installation of more than one SIARD packages.
+Areas: Queries, use of search, dropdown search parameters, examples of SQL code, use of mandatory search parameters, use of BLOBs with rtf, pdf, and tiff, installation of more than one SIARD packages, selection of SIARD installer (DBPTK or SDIARD Suite).
 
 Examine the contents of the ```TestAndDemo3``` folder and then build the DDV package with representation information:
 
@@ -136,7 +136,7 @@ Quick installation (as described in the previous test case):
 $ php ~/dbdipview/admin/menu.php -p order_TestAndDemo3.xml
 ```
 ##### Method 2: 
-Manual installation. Here we have two SIARD files and a related DDV package. We execute all these steps in a sequence. Note that commands p and s are executed for each SIARD package. But first, a dbDIPview package has to be selected as it keeps the information about which schemas need to be granted the access rights. And the same package is also used for access activation.
+Manual installation. Here we have two SIARD files and a related DDV package. We execute all these steps in a sequence. Note that we need to select and install each SIARD package. We have to choose to select the SIARD installer, however the test cases are tested with DBPTK. But first, a dbDIPview package has to be selected as it keeps the information about which schemas need to be granted the access rights. And the same package is also used for access activation.
 ```
 $php ~/dbdipview/admin/menu.php -s
  dbDIPview administration tool 

@@ -66,17 +66,20 @@ Scenario: Creation of an extended viewer package (DDV EXT) with database data an
 
 Areas: Queries, report title/subtitle, save the output as a CSV file, external files as LOBs in the file system and displayed as thumbnails or links, a test of various CSV input files, subselect with parameters, use of a view. 
 
-After examining the contents of the ```TestAndDemo2``` folder, we first build an extended viewer package (DDV EXT). It contains the data from the ```data``` folder and configuration information from the ```metadata``` folder. As a target folder, we use  ```records/DIP0``` where the DDV EXT package is immediately available for the server module:
+After examining the contents of the ```TestAndDemo2``` folder, we could edit the ```queries.xml```. In this case, we first validate the content:
+```
+$ php ~/dbdipview/packager/createPackage.php -s ~/dbdipview/testing/TestAndDemo2
+```
+Now we will build an extended viewer package (DDV EXT). It contains the data from the ```data``` folder and configuration information from the ```metadata``` folder. As a target folder, we use ```records/DIP0``` where the DDV EXT package is immediately available for testing the server module:
 
 ```
 $ php ~/dbdipview/packager/createPackage.php -s ~/dbdipview/testing/TestAndDemo2 \
-                     -t ~/dbdipview/records/DIP0 -n TestAndDemo2
+      -t ~/dbdipview/records/DIP0 -n TestAndDemo2
 ```
 The optional order file for this example is already prepared and we copy it into the DIP0 folder:
 
 ```
-$ cp ~/dbdipview/testing/TestAndDemo2/package/order* \
-     ~/dbdipview/records/DIP0/
+$ cp ~/dbdipview/testing/TestAndDemo2/package/order* ~/dbdipview/records/DIP0/
 ```
 Now we are ready to deploy the DDV EXT package with the administrator menu.
 
@@ -119,7 +122,7 @@ Examine the contents of the ```TestAndDemo3``` folder and then build the DDV pac
 
 ```
 $ php ~/dbdipview/packager/createPackage.php -s ~/dbdipview/testing/TestAndDemo3 \
-                     -t ~/dbdipview/records/DIP0 -n TestAndDemo3
+      -t ~/dbdipview/records/DIP0 -n TestAndDemo3
 ```
 Copy the packages into the DIP0 folder. Also the SIARD packages are copied there.
 ```

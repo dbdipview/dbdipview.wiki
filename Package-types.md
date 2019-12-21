@@ -5,7 +5,7 @@ More packages can be used together in a combination to create a database Dissemi
 .siard
 * Number of packages:  
 0 (not needed if EXT DDV is used for database data)  
-N (alone or in combination with EXT DDV)   
+N (combined with other packages)   
 * Contains:  
 table structure  
 (optional) table data
@@ -15,8 +15,8 @@ table structure
 * File extension:  
 .tar.gz  
 * Number of packages:  
-0 (not needed with SIARD and DDV pair)  
-N (alone or in combination with SIARD or DDV) 
+0 (not needed with a pair consisting of SIARD and DDV packages)  
+N (as the only package, or in combination with other packages) 
 * Contains:  
 (optional) table structure  
 (optional) table data (e.g. if there is no SIARD available, or it would be too large)  

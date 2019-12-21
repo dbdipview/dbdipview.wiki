@@ -40,11 +40,14 @@ viewer information (for SIARD or EXT DDV based databases)
 dbDIPview administrator 
 
 #### Some examples of combinations:
-The first scenario is a typical one, but there may be a need for some other as well:
-* SIARD package + DDV package (with viewer info)
-* More SIARD packages + DDV package (see TestAndDemo3)
-* EXT DDV package (contains everything) (see TestAndDemo2)
-* EXT DDV package (contains everything) + DDV package (contains updated viewer)
-* SIARD package + EXT DDV package (e.g. with external files)
-* SIARD package (configuration only) + EXT DDV package (with table contents) (see TestAndDemo4)
-* SIARD package + EXT DDV package + DDV (with updated viewer) (see TestAndDemo5)
+The first scenario is a typical one, but there may be a need for some other as well.  
+
+| Description   | TestAndDemo  |
+| ------------- | ------------ |
+| EXT DDV package (contains everything)                                                 | TestAndDemo2 |  
+| EXT DDV package (contains everything) + DDV package (contains updated viewer)         |  |  
+| SIARD package + EXT DDV package (e.g. with external files)                            |  
+| SIARD package + DDV package (with viewer info)                                        |  |  
+| More SIARD packages + DDV package (with viewer info)                                  | TestAndDemo3 |  
+| SIARD package (configuration only) + EXT DDV package (with table contents and viewer) | TestAndDemo4 |  
+| same as previous line + DDV (with updated viewer)                                    | TestAndDemo5 |  

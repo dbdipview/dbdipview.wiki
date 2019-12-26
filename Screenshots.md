@@ -15,7 +15,7 @@ Search with a drop-down list.
 Nesting reports. A link from a column initiates another report.
 ![Nested reports](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Search3.png)
 
-An example with external files.
+An example with LOBs in external files.
 ![External files](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Search2.png)
 
 A different type of report. Use of BLOBs. Help screen.

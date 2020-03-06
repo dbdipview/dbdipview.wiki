@@ -1,5 +1,7 @@
 ### First Installation
-Condensed description of preparing the dedicated server: install linux (Ubuntu 18.04 LTS), Apache2, php, postgreSQL, openjdk-8-jre; set up: pg_hba.conf, apache2.conf, postgresql.conf; create two database accounts: administrator (e.g. postgres) and end-user (e.g. ddvreader); download dbDIPview ZIP from github and extract it on the target server; set Apache DocumentRoot (dbdipview/www).
+Condensed description of preparing the dedicated server: install linux (Ubuntu 18.04 LTS), Apache2, php, postgreSQL, openjdk-8-jre; set up: pg_hba.conf, apache2.conf, postgresql.conf; create two database accounts: administrator (e.g. postgres) and end-user (e.g. ddvreader).
+
+Download the ZIP file from the master branch in GitHub and extract it in the target server; set Apache DocumentRoot (dbdipview/www).
 
 Now open the configuration file for the administration module ```configa.txt``` and check the folder names, set the user names and SIARD installer tool:
 ```

@@ -3,23 +3,23 @@ More packages can be used together in a combination to create a database Dissemi
 #### Package type: SIARD
 * File extension:  
 .siard
-* Number of packages:  
+* The number of packages:  
 0 (not needed if EXT DDV is used for database data)  
 N (combined with other packages)   
 * Contains:  
 table structure  
 (optional) table data
-* Created by: SIARD tools (e.g. DBPTK, SIARD Suite)
+* Created by: SIARD tools (e.g., DBPTK, SIARD Suite)
 
 #### Package type: EXT DDV - extended dbDIPview package
 * File extension:  
 .tar.gz  
-* Number of packages:  
+* The number of packages:  
 0 (not needed with a pair consisting of SIARD and DDV packages)  
 N (as the only package, or in combination with other packages) 
 * Contains:  
 (optional) table structure  
-(optional) table data (e.g. if there is no SIARD available, or it would be too large)  
+(optional) table data (e.g., if there is no SIARD available, or it would be too large)  
 (optional) external files (LOBs)  
 (optional) redacting information, views  
 (optional) viewer information (needed if there is no DDV package)
@@ -31,7 +31,7 @@ dbDIPview administrator
 .zip  
 * Number of packages:  
 0 (not needed with EXT DDV packages and the last EXT DDV package is used for activation)  
-1 (when accompanying SIARD, or if present the viewer configuration will override the one from EXT DDV package)  
+1 (when accompanying SIARD, also, if present, DDV viewer configuration will override the one from the EXT DDV package)  
 * Contains:  
 schema information (for enabling access to schemas from SIARD file)  
 (optional) redacting information, views  
@@ -44,10 +44,10 @@ The typical scenario is the one with SIARD + DDV, but there may be a need for so
 
 | Package   | TestAndDemo  |
 | ------------- | ------------ |
-| EXT DDV (contains everything)                                         | TestAndDemo2 |  
-| EXT DDV (contains everything) + DDV (contains updated viewer)         |  |  
-| SIARD + EXT DDV (e.g. with external files)                            |  
-| SIARD + DDV (with viewer info)                                        |  |  
-| More SIARD packages + DDV (with viewer info)                          | TestAndDemo3 |  
-| SIARD (configuration only) + EXT DDV (with table contents and viewer) | TestAndDemo4 |  
-| same as previous line + DDV (with updated viewer)                     | TestAndDemo5 |  
+| EXT DDV (contains db content and viewer)                            | TestAndDemo2 |  
+| EXT DDV (db content, viewer) + DDV (updated viewer)                 |  |  
+| SIARD (db content) + EXT DDV (e.g. with external files, viewer)     |  |
+| SIARD (db content) + DDV (viewer)                                   |  |  
+| More SIARD packages + DDV (viewer)                                  | TestAndDemo3 |  
+| SIARD (empty db) + EXT DDV (table content, viewer)                  | TestAndDemo4 |  
+| same as previous line + DDV (with updated viewer)                   | TestAndDemo5 |  

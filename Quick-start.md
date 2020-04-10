@@ -26,6 +26,13 @@ Initialization. Creating: /home/ddv/dbdipview/records/DIP0/
 Initialization. Creating: /home/ddv/dbdipview/records/DIP0unpacked/
 ```
 
+### Automated installation of all test and demo cases
+All TestAndDemo databases can be installed with a single command. First, the old databases will be deactivated and removed, then the packages will be rebuilt, then the order files will be copied into the target folder, and finally, the databases will be deployed:
+```
+$ .  ~/dbdipview/testing/run/run_all.sh
+```
+Now you can use the browser to open http://yourHostName/dbdipview/login.htm  and use the viewer with any of the Test And Demo databases. In order to get more familiar with the tool follow the step by step instructions below. 
+
 ### Creation of a dbDIPview package
 More package combinations are possible for single access, but this is a typical scenario:
 
@@ -75,8 +82,7 @@ $ php ~/dbdipview/packager/createPackage.php -s ~/dbdipview/testing/TestAndDemo2
 Now we will build an extended viewer package (DDV EXT). It contains the data from the ```data``` folder and configuration information from the ```metadata``` folder. As a target folder, we use ```records/DIP0``` where the DDV EXT package is immediately available for testing the server module:
 
 ```
-$ php ~/dbdipview/packager/createPackage.php -s ~/dbdipview/testing/TestAndDemo2 \
-      -t ~/dbdipview/records/DIP0 -n TestAndDemo2
+$ php ~/dbdipview/packager/createPackage.php -s ~/dbdipview/testing/TestAndDemo2 -t ~/dbdipview/records/DIP0 -n TestAndDemo2
 ```
 The optional order file for this example is already prepared and we copy it into the DIP0 folder:
 
@@ -123,15 +129,12 @@ Areas: Queries, use of search, dropdown search parameters, examples of SQL code,
 Examine the contents of the ```TestAndDemo3``` folder and then build the DDV package with representation information:
 
 ```
-$ php ~/dbdipview/packager/createPackage.php -s ~/dbdipview/testing/TestAndDemo3 \
-      -t ~/dbdipview/records/DIP0 -n TestAndDemo3
+$ php ~/dbdipview/packager/createPackage.php -s ~/dbdipview/testing/TestAndDemo3 -t ~/dbdipview/records/DIP0 -n TestAndDemo3
 ```
 Copy the packages into the DIP0 folder. Also the SIARD packages are copied there.
 ```
-$ cp ~/dbdipview/testing/TestAndDemo3/package/TestAndDemo3* \
-     ~/dbdipview/records/DIP0/
-$ cp ~/dbdipview/testing/TestAndDemo3/package/order* \
-     ~/dbdipview/records/DIP0/
+$ cp ~/dbdipview/testing/TestAndDemo3/package/TestAndDemo3* ~/dbdipview/records/DIP0/
+$ cp ~/dbdipview/testing/TestAndDemo3/package/order* ~/dbdipview/records/DIP0/
 ```
 Now we start deployment with the administrator menu.
 
@@ -141,7 +144,7 @@ Quick installation (as described in the previous test case):
 $ php ~/dbdipview/admin/menu.php -p order_TestAndDemo3.xml
 ```
 ##### Method 2: 
-Manual installation. Here we have two SIARD files and a related DDV package. We execute all these steps in a sequence. Note that we need to select and install each SIARD package. We have to choose to select the SIARD installer, however the test cases are tested with DBPTK. But first, a dbDIPview package has to be selected as it keeps the information about which schemas need to be granted the access rights. And the same package is also used for access activation.
+Manual installation. Here we have two SIARD files and a related DDV package. We execute all these steps in a sequence. Note that we need to select and install each SIARD package. We have to choose to select the SIARD installer, however, the test cases are tested with DBPTK. But first, a dbDIPview package has to be selected as it keeps the information about which schemas need to be granted the access rights. And the same package is also used for access activation.
 ```
 $php ~/dbdipview/admin/menu.php -s
  dbDIPview administration tool 
@@ -159,7 +162,7 @@ Scenario: The SIARD package contains only the structure of the database. The tab
 
 Areas: Combinations of packages, empty SIARD file and tables stored as CSV files in an EXT DDV package.
 
-Examine the contents of the ```TestAndDemo4``` folder and then build the EXT DDV package with table content and representation information. Follow the same steps as in previous test cases. Use arrows for navigation between commands. With an order file, the deployment and activation are simple. When we use the administrator menu, we must select and unpack the EXT DDV package, then select and deploy a SIARD package, and then upload the table content from EXT DDV. Before the activation, we can choose the redaction.
+Examine the contents of the ```TestAndDemo4``` folder and then build the EXT DDV package with table content and representation information. Follow the same steps as in the previous test case. Use arrows for navigation between commands. With an order file, the deployment and activation are simple. When we use the administrator menu, we must select and unpack the EXT DDV package, then select and deploy a SIARD package, and then upload the table content from EXT DDV. Before the activation, we can choose the redaction.
 
 #### Test case 5
 Scenario: Similar to the previous test case 4. Let's assume the AIP as our source of the packages is stored on the WORM device. Later we decide to update the viewer information. We do not change the original AIP, and we create a DDV package with updated queries.
@@ -167,13 +170,6 @@ Scenario: Similar to the previous test case 4. Let's assume the AIP as our sourc
 Areas: Combinations of packages, empty SIARD file and tables stored as CSV files in an EXT DDV package, and additional DDV package with updated viewer configuration.
 
 Examine the contents of the ```TestAndDemo5``` folder and then build the DDV package with representation information. Follow the same steps as in previous test cases.
-
-### Automated installation of all test and demo cases
-All TestAndDemo databases can be installed with a single command. First, the old databases will be deactivated and removed, then the packages will be rebuilt, then the order files will be copied into the target folder, and finally, the databases will be deployed:
-```
-$ .  ~/dbdipview/testing/run/run_all.sh
-```
-Now you can use the browser to use the viewer with any of the Test And Demo databases.
 
 ### User Access
 The entry point is the address http://yourHostName/dbdipview/login.htm where the user uses a drop-down menu to select the desired access to one of the databases that were installed with the public access.

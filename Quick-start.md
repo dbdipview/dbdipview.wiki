@@ -31,7 +31,7 @@ All TestAndDemo databases can be installed with a single command. First, the old
 ```
 $ .  ~/dbdipview/testing/run/run_all.sh
 ```
-Now you can use the browser to open http://yourHostName/dbdipview/login.htm  and use the viewer with any of the Test And Demo databases. In order to get more familiar with the tool follow the step by step instructions below. 
+Now you can use the browser to open http://yourHostName/dbdipview/login.htm  and use the viewer with any of the Test And Demo databases. To get more familiar with the tool, follow the step by step instructions below. But first, remove the orders by using the workflow option -o.
 
 ### Creation of a dbDIPview package
 More package combinations are possible for single access, but this is a typical scenario:
@@ -174,4 +174,4 @@ Examine the contents of the ```TestAndDemo5``` folder and then build the DDV pac
 ### User Access
 The entry point is the address http://yourHostName/dbdipview/login.htm where the user uses a drop-down menu to select the desired access to one of the databases that were installed with the public access.
 
-Alternatively, the user's redirection, e.g. from a web page, the archive finding aid or ordering system, to the dbDIPview server can be implemented with a unique target database id. In this case, the address is like http://yourHostName/dbdipview/login.htm?c=databaseid.
+Alternatively, the user's redirection, e.g. from a web page, the archive finding aid or ordering system, to the dbDIPview server can be implemented with a target database id. In this case, the address is like http://yourHostName/dbdipview/login.htm?c=databaseid.

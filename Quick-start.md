@@ -74,7 +74,7 @@ After setting up the database and the related viewer, the user can access the da
 We use the regression test cases with prepared folder structure and viewer information. They are intended to test various package combinations and various features of the tool. Each test case is described in the subtitle text of the report. Note that these test cases can be installed with a single command, as described et the end of this chapter.
 
 #### Test case 1
-This one is reserved for you.
+This one is reserved for your variations and experiments after you have become familiar with test cases 2 to 5. For real database content ingest projects, you will use other folders (e.g. ```~/dbdipview/records/SIP/```).
 
 #### Test case 2
 Scenario: Creation of an extended viewer package (DDV EXT) with database data and viewer information. There is no need for a SIARD package.

@@ -7,12 +7,15 @@ Now open the configuration file for the administration module ```configa.txt``` 
 ```
 $ cd ~/dbdipview/admin
 $ cp configa.txt.template configa.txt
+$ editor configa.txt
 ```
 Edit ```config.txt``` and ```confighdr.txt``` and set the read-only end-user for the access module:
 ```
 $ cd ~/dbdipview/www
-$ cp config.txt.template    config.txt
+$ cp config.txt.template config.txt
+$ editor config.txt
 $ cp confighdr.txt.template confighdr.txt
+$ editor confighdr.txt
 ```
 
 Start the administrator menu for the first time and let it complete the set up. For example:
@@ -25,13 +28,16 @@ Initialization. Creating: /home/ddv/dbdipview/www/data/config.json
 Initialization. Creating: /home/ddv/dbdipview/records/DIP0/
 Initialization. Creating: /home/ddv/dbdipview/records/DIP0unpacked/
 ```
+Now you are ready to use dbDIPview. For the beginning you can install the test and demo cases in the next section.
 
 ### Automated installation of all test and demo cases
-All TestAndDemo databases can be installed with a single command. First, the old databases will be deactivated and removed, then the packages will be rebuilt, then the order files will be copied into the target folder, and finally, the databases will be deployed:
+You can install all TestAndDemo databases with a single command. First, the old databases will be deactivated and removed, then the packages will be rebuilt, then the order files will be copied into the target folder, and finally, the databases will be deployed:
 ```
 $ .  ~/dbdipview/testing/run/run_all.sh
 ```
-Now you can use the browser to open http://yourHostName/dbdipview/login.htm  and use the viewer with any of the Test And Demo databases. To get more familiar with the tool, follow the step by step instructions below. But first, remove the orders by using the workflow option -o.
+Now you can use the browser to open http://yourHostName/dbdipview/login.htm  and use the viewer with any of the Test And Demo databases.
+
+To get more familiar with the details, follow the step by step instructions below. But first, deactivate the databases by using the workflow option -o.
 
 ### Creation of a dbDIPview package
 More package combinations are possible for single access, but this is a typical scenario:

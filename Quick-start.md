@@ -37,12 +37,9 @@ $ .  ~/dbdipview/testing/run/run_all.sh
 ```
 Now you can use the browser to open http://yourHostName/dbdipview/login.htm  and use the viewer with any of the Test And Demo databases.
 
-To get more familiar with the details, follow the step by step instructions below. But first, deactivate the databases by using the order workflow option -o, or fast command with -r, to remove the DIP when its dissemination request is not valid anymore:
+To get more familiar with the details, follow the step by step instructions below. But first, deactivate the databases to remove the DIP when its dissemination request is not valid anymore. Use the order workflow option -o, or fast command with -r for each order, or simply do:
 ```
-$ php ~/dbdipview/admin/menu.php -r order_TestAndDemo2.xml
-$ php ~/dbdipview/admin/menu.php -r order_TestAndDemo3.xml
-$ php ~/dbdipview/admin/menu.php -r order_TestAndDemo4.xml
-$ php ~/dbdipview/admin/menu.php -r order_TestAndDemo5.xml
+$ .  ~/dbdipview/testing/run/run_all.sh -r
 ```
 
 ### Creation of a dbDIPview package

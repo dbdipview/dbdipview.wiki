@@ -1,15 +1,18 @@
 ### First Installation
 Condensed description of preparing the dedicated server: install linux (Ubuntu 18.04 LTS), Apache2, php, postgreSQL, openjdk-8-jre; set up: pg_hba.conf, apache2.conf, postgresql.conf; create two database accounts: administrator (e.g. postgres) and end-user (e.g. ddvreader).
 
-Download the ZIP file from the master branch in GitHub and extract it in the target server; set Apache DocumentRoot (dbdipview/www).
-
+Download the ZIP file from the master branch in GitHub and extract it in the target server. The last step is to  set Apache DocumentRoot:
+```
+cd /var/www/html
+sudo ln -s ~/dbdipview/www dbdipview
+```
 Now open the configuration file for the administration module ```configa.txt``` and check the folder names, set the user names and SIARD installer tool:
 ```
 $ cd ~/dbdipview/admin
 $ cp configa.txt.template configa.txt
 $ editor configa.txt
 ```
-Edit ```config.txt``` and ```confighdr.txt``` and set the read-only end-user for the access module:
+To enable access, edit ```config.txt```, and ```confighdr.txt``` and set the end-user with read-only rights:
 ```
 $ cd ~/dbdipview/www
 $ cp config.txt.template config.txt
@@ -28,38 +31,38 @@ Initialization. Creating: /home/ddv/dbdipview/www/data/config.json
 Initialization. Creating: /home/ddv/dbdipview/records/DIP0/
 Initialization. Creating: /home/ddv/dbdipview/records/DIP0unpacked/
 ```
-Now you are ready to use dbDIPview. For the beginning you can install the test and demo cases in the next section.
+Now you are ready to use dbDIPview. For start, you can install the test and demo cases using the administration modules and access the databases with access module.
 
 ### Automated installation of all test and demo cases
-You can install all TestAndDemo databases with a single command. First, the old databases will be deactivated and removed, then the packages will be rebuilt, then the order files will be copied into the target folder, and finally, the databases will be deployed:
+You can install all TestAndDemo databases with a single command. First, the old databases will be deactivated and removed, then the packages will be rebuilt. The order files will be copied into the target folder, and finally, the databases will be deployed:
 ```
 $ .  ~/dbdipview/testing/run/run_all.sh
 ```
-Now you can use the browser to open http://yourHostName/dbdipview/login.htm  and use the viewer with any of the Test And Demo databases.
+Now you can use the browser to open http://yourHostName/dbdipview/login.htm and use the viewer with any of the Test And Demo databases. You can review and modify the test cases and deploy them again. 
 
-To get more familiar with the details, follow the step by step instructions below. But first, deactivate the databases to remove the DIP when its dissemination request is not valid anymore. Use the order workflow option -o, or fast command with -r for each order, or simply do:
+To get more familiar with the deployment details, follow the step by step instructions below. But first, deactivate the databases as if you wanted to remove the DIP when its dissemination request is not valid anymore. Use the order workflow option -o, or fast command with -r for each order, or do:
 ```
 $ .  ~/dbdipview/testing/run/run_all.sh -r
 ```
 
 ### Creation of a dbDIPview package
-More package combinations are possible for single access, but this is a typical scenario:
+More package combinations are possible for single access, but this is a typical and most simple scenario:
 
 * One viewer configuration package is created for one database. Nevertheless, we can use it with other databases with the same structure.
-* To prepare a viewer, we have to configure ```queries.xml``` based on the template in the folder ```dbdipview/packager```, and a configuration file ```list.txt```. Both files are stored in a dbDIPview viewer package (aka DDV).
+* To prepare a viewer, we have to create ```queries.xml``` based on the template in the folder ```dbdipview/packager```, and a configuration file ```list.txt```. Both files are stored in a dbDIPview viewer package (aka DDV).
 
 ### Deployment of a single database
 The administration menu allows us to do step by step operations like:
 * Define the target database.
-* Select the desired package.
+* Select the desired package to be deployed.
 * Restore the database content (using the SIARD package or CSV, or dedicated external tool). 
 * Unpack and activate the corresponding dbDIPview viewer package. 
 
-The available options are available with option -a, even though there is no need to use them in such a way:
+All available options are available with option -a, even though there is no need to use them in such a way:
 ```
 $ php ~/dbdipview/admin/menu.php -a
 ```
-We execute the menu options following the chosen workflow. But different workflows are possible. Therefore we choose the right one with a command option. Available workflows:
+We execute the menu options following the desired workflow. Different package types and workflows are possible. Therefore we choose the right workflow with a command option. Available workflows:
 ```
 $ php ~/dbdipview/admin/menu.php -h
 Usage: php menu.php [OPTIONS]
@@ -71,10 +74,10 @@ Usage: php menu.php [OPTIONS]
    -d         debug mode
    ...
 ```
-After setting up the database and the related viewer, the user can access the data via the browser. In the end, the administration allows us to deactivate the viewer and delete the restored copy of the database.
+After setting up the database and the related viewer, users can access the data via the browser. In the end, the administration module allows us to deactivate the viewer and delete the restored copy of the database.
 
 ### Examples 
-We use the regression test cases with prepared folder structure and viewer information. They are intended to test various package combinations and various features of the tool. Each test case is described in the subtitle text of the report. Note that these test cases can be installed with a single command, as described et the end of this chapter.
+We use the regression test cases with prepared folder structure and viewer information. They are intended to test various package combinations and various features of the tool, including search functionality. Each test case is described in the subtitle text of the report.
 
 #### Test case 1
 This one is reserved for your variations and experiments after you have become familiar with test cases 2 to 5. For real database content ingest projects, you will use other folders (e.g. ```~/dbdipview/records/SIP/```).
@@ -84,7 +87,7 @@ Scenario: Creation of an extended viewer package (DDV EXT) with database data an
 
 Areas: Queries, report title/subtitle, save the output as a CSV file, external files as LOBs in the file system and displayed as thumbnails or links, a test of various CSV input files, subselect with parameters, use of a view. 
 
-After examining the contents of the ```TestAndDemo2``` folder, we could edit the ```queries.xml```. In this case, we first validate the content:
+After examining the contents of the ```TestAndDemo2``` folder, you could try to modify the ```queries.xml```. In this case, validate the content:
 ```
 $ php ~/dbdipview/packager/createPackage.php -s ~/dbdipview/testing/TestAndDemo2
 ```

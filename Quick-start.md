@@ -36,13 +36,13 @@ Now you are ready to use dbDIPview. For start, you can install the test and demo
 ### Automated installation of all test and demo cases
 You can install all TestAndDemo databases with a single command. First, the old databases will be deactivated and removed, then the packages will be rebuilt. The order files will be copied into the target folder, and finally, the databases will be deployed:
 ```
-$ .  ~/dbdipview/testing/run/run_all.sh
+$ ~/dbdipview/testing/run/run_all.sh
 ```
 Now you can use the browser to open http://yourHostName/dbdipview/login.htm and use the viewer with any of the Test And Demo databases. You can review and modify the test cases and deploy them again. 
 
 To get more familiar with the deployment details, follow the step by step instructions below. But first, deactivate the databases as if you wanted to remove the DIP when its dissemination request is not valid anymore. Use the order workflow option -o, or fast command with -r for each order, or do:
 ```
-$ .  ~/dbdipview/testing/run/run_all.sh -r
+$ ~/dbdipview/testing/run/run_all.sh -r
 ```
 
 ### Creation of a dbDIPview package

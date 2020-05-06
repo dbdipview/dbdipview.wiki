@@ -6,13 +6,13 @@ Download the ZIP file from the master branch in GitHub and extract it in the tar
 cd /var/www/html
 sudo ln -s ~/dbdipview/www dbdipview
 ```
-Now open the configuration file for the administration module ```configa.txt``` and check the folder names, set the user names and SIARD installer tool:
+Now open the configuration file for the administration module ```configa.txt``` and set the admin user name and password. Also, check the folder names and SIARD installer tool:
 ```
 $ cd ~/dbdipview/admin
 $ cp configa.txt.template configa.txt
 $ editor configa.txt
 ```
-To enable access, edit ```config.txt```, and ```confighdr.txt``` and set the end-user with read-only rights:
+To enable access, edit ```config.txt``` and set the end-user with read-only rights. Then, change the title text in the ```confighdr.txt``` file. 
 ```
 $ cd ~/dbdipview/www
 $ cp config.txt.template config.txt
@@ -31,11 +31,12 @@ Initialization. Creating: /home/ddv/dbdipview/www/data/config.json
 Initialization. Creating: /home/ddv/dbdipview/records/DIP0/
 Initialization. Creating: /home/ddv/dbdipview/records/DIP0unpacked/
 ```
-Now you are ready to use dbDIPview. For start, you can install the test and demo cases using the administration modules and access the databases with access module.
+Now you are ready to use dbDIPview. For start, you can install the test and demo cases using the administration module and access the databases with access module.
 
 ### Automated installation of all test and demo cases
 You can install all TestAndDemo databases with a single command. First, the old databases will be deactivated and removed, then the packages will be rebuilt. The order files will be copied into the target folder, and finally, the databases will be deployed:
 ```
+$ chmod +x ~/dbdipview/testing/run/run_all.sh
 $ ~/dbdipview/testing/run/run_all.sh
 ```
 Now you can use the browser to open http://yourHostName/dbdipview/login.htm and use the viewer with any of the Test And Demo databases. You can review and modify the test cases and deploy them again. 

@@ -1,7 +1,5 @@
 ### First Installation
-Condensed description of preparing the dedicated server: install linux (Ubuntu 18.04 LTS), Apache2, php, postgreSQL, openjdk-8-jre; set up: pg_hba.conf, apache2.conf, postgresql.conf; create two database accounts: administrator (e.g. postgres) and end-user (e.g. ddvreader).
-
-Download the ZIP file from the master branch in GitHub and extract it in the target server. The last step is to  set Apache DocumentRoot:
+Prerequisites: a dedicated server with Ubuntu 18.04 LTS, Apache2, PHP, PostgreSQL, openjdk-8-jre. Set up pg_hba.conf, apache2.conf and postgresql.conf. Create two database accounts: administrator (or use postgres) and end-user (e.g. ddvreader). Download the ZIP file from the master branch in GitHub and extract it in your $HOME. The last step is to  set Apache DocumentRoot:
 ```
 cd /var/www/html
 sudo ln -s ~/dbdipview/www dbdipview
@@ -36,7 +34,6 @@ Now you are ready to use dbDIPview. For start, you can install the test and demo
 ### Automated installation of all test and demo cases
 You can install all TestAndDemo databases with a single command. First, the old databases will be deactivated and removed, then the packages will be rebuilt. The order files will be copied into the target folder, and finally, the databases will be deployed:
 ```
-$ chmod +x ~/dbdipview/testing/run/run_all.sh
 $ ~/dbdipview/testing/run/run_all.sh
 ```
 Now you can use the browser to open http://yourHostName/dbdipview/login.htm and use the viewer with any of the Test And Demo databases. You can review and modify the test cases and deploy them again. 
@@ -137,7 +134,7 @@ $ php ~/dbdipview/admin/menu.php -e
 #### Test case 3
 Scenario: We have two SIARD packages that are both deployed to a single database. Also, we create a viewer package (DDV) with viewer information to be used with its corresponding AIP packages with database contents.
 
-Areas: Queries, use of search, dropdown search parameters, examples of SQL code, use of mandatory search parameters, use of BLOBs with rtf, pdf, and tiff, installation of more than one SIARD packages, selection of SIARD installer (DBPTK or SDIARD Suite).
+Areas: Queries, use of search, dropdown search parameters, examples of SQL code, use of mandatory search parameters, use of BLOBs with RTF, pdf, and tiff, installation of more than one SIARD packages, selection of SIARD installer (DBPTK or SDIARD Suite).
 
 Examine the contents of the ```TestAndDemo3``` folder and then build the DDV package with representation information:
 
@@ -173,7 +170,7 @@ $php ~/dbdipview/admin/menu.php -s
 #### Test case 4
 Scenario: The SIARD package contains only the structure of the database. The table content is in the EXT DDV package in CSV files.
 
-Areas: Combinations of packages, empty SIARD file and tables stored as CSV files in an EXT DDV package.
+Areas: Combinations of packages, empty SIARD file, and tables stored as CSV files in an EXT DDV package.
 
 Examine the contents of the ```TestAndDemo4``` folder and then build the EXT DDV package with table content and representation information. Follow the same steps as in the previous test case. Use arrows for navigation between commands. With an order file, the deployment and activation are simple. When we use the administrator menu, we must select and unpack the EXT DDV package, then select and deploy a SIARD package, and then upload the table content from EXT DDV. Before the activation, we can choose the redaction.
 
@@ -183,6 +180,13 @@ Scenario: Similar to the previous test case 4. Let's assume the AIP as our sourc
 Areas: Combinations of packages, empty SIARD file and tables stored as CSV files in an EXT DDV package, and additional DDV package with updated viewer configuration.
 
 Examine the contents of the ```TestAndDemo5``` folder and then build the DDV package with representation information. Follow the same steps as in previous test cases.
+
+#### Test case 6
+Scenario: A database is already up and running as a result of separate installation ( e.g. other TestAndDemo). We just want to use a separate access package (DDV) with a different set of queries.
+
+Areas: Combinations of packages.
+
+Examine the contents of the ```TestAndDemo6``` folder and then build the DDV package with representation information. Follow the same steps as in previous test cases.
 
 ### User Access
 The entry point is the address http://yourHostName/dbdipview/login.htm where the user uses a drop-down menu to select the desired access to one of the databases that were installed with the public access.

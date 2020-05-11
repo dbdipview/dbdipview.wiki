@@ -1,4 +1,4 @@
-More packages can be used together in a combination to create a database Dissemination Information Package (DIP). The typical use would consist of a SIARD and a DDV package, but different combinations are possible, as shown below. In the process, we can use the Order XML configuration file, or select the packages manually in the administration menu. We define the target database name at installation, but schema names are fixed and are part of structure definitions. Thus, more instances of a database can be installed on the same server.
+More packages can be used together in a combination to create a database Dissemination Information Package (DIP). The typical use would consist of a SIARD and a DDV package, but different combinations are possible, as shown below. In the process, we can use the Order XML configuration file, or select the packages manually in the administration menu. We define the target database name at installation, but schema names are fixed and are part of structure definitions. Thus, more instances of a database (DB) can be installed on the same server.
 
 #### Package type: SIARD
 * File extension: .siard
@@ -36,14 +36,16 @@ N (as the only package, or in combination with other packages)
 * Created by: dbDIPview administrator 
 
 #### Some examples of combinations:
-The typical scenario is the one with a pair consisting of SIARD and DDV, but there may be a need for some other scenario as well. See their examples in the test suite. 
+The typical scenario is the one with a pair consisting of SIARD and DDV, but there may be a need for some other scenario as well. More examples are in the test suite. 
 
-| Package   | Example  |
+| Package combination   | Example  |
 | ------------- | ------------ |
-| EXT DDV (contains db content and viewer)                            | TestAndDemo2 |  
-| EXT DDV (db content, viewer) + DDV (updated viewer)                 |  |  
-| SIARD (db content) + EXT DDV (e.g. with external files, viewer)     |  |
-| SIARD (db content) + DDV (viewer)                                   |  |  
+| EXT DDV (contains DB content and viewer)                            | TestAndDemo2 |  
+| EXT DDV (DB content, viewer) + DDV (updated viewer)                 |  |  
+| SIARD (DB content) + EXT DDV (e.g. with external files, viewer)     |  |
+| SIARD (DB content) + DDV (viewer)                                   |  |  
 | More SIARD packages + DDV (viewer)                                  | TestAndDemo3 |  
-| SIARD (empty db) + EXT DDV (table content, viewer)                  | TestAndDemo4 |  
-| SIARD (empty db) + EXT DDV (table content, viewer) + DDV (with updated viewer)                   | TestAndDemo5 |  
+| SIARD (empty DB) + EXT DDV (table content, viewer)                  | TestAndDemo4 |  
+| SIARD (empty DB) + EXT DDV (table content, viewer) + DDV (with updated viewer) | TestAndDemo5 |  
+| DB already deployed + DDV (viewer)                                  | TestAndDemo6 |  
+    

@@ -6,6 +6,8 @@ dbDIPview provides parallel access to multiple archived databases for non-techni
 - automatic deployment of database packages (data objects) and related rendering mechanism 
 - access mechanism to the database via a browser menu with report selection and search screen for a selected database that mimics the original application. 
 
+![](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Description1.png)
+
 Before exporting from the original environment into the archival format, we do not need to make any modification of the data  (de-normalization, creating additional views). Thus we preserve original data integrity. During ingest by the archives, an expert needs to validate the database package. In the process, the expert manually prepares the queries to show the content of the tables, as instructed by the creator. The queries are written in pure (portable) SQL and stored in an XML file. They also serve as proof that the information is well understood and described in the archives. The queries are stored in long-term storage as an access package for a related database AIP and thus enable future users to search the database using typical (parameterized) searches. Finally, when an end-user requests access, the archivist deploys the archived database and the access package. Now the user can use a menu to access the information without the assistance of an expert.  
 
 

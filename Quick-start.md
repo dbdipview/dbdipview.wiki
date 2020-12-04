@@ -1,5 +1,5 @@
 ### First Installation
-Prerequisites: a dedicated server with Ubuntu 18.04 LTS, Apache2, PHP, PostgreSQL, openjdk-8-jre. Set up pg_hba.conf, apache2.conf and postgresql.conf. Create two database accounts: administrator (or use postgres) and end-user (e.g. ddvreader). Download the ZIP file from the master branch in GitHub and extract it in your $HOME. The last step is to  set Apache DocumentRoot:
+Prerequisites: a dedicated server with Ubuntu (e.g. 20.04 or 18.04 LTS), Apache2, PHP, PostgreSQL, openjdk-8-jre. Set up pg_hba.conf, apache2.conf and postgresql.conf. Create two database accounts: administrator (or use postgres) and end-user (e.g. ddvreader). Download the ZIP file from the master branch in GitHub and extract it in your $HOME. The last step is to  set Apache DocumentRoot:
 ```
 cd /var/www/html
 sudo ln -s ~/dbdipview/www dbdipview
@@ -75,7 +75,7 @@ Usage: php menu.php [OPTIONS]
 After setting up the database and the related viewer, users can access the data via the browser. In the end, the administration module allows us to deactivate the viewer and delete the restored copy of the database.
 
 ### Examples 
-We use the regression test cases with prepared folder structure and viewer information. They are intended to test various package combinations and various features of the tool, including search functionality. Each test case is described in the subtitle text of the report.
+We use the regression test cases with prepared folder structure and viewer information. They are intended to test various package combinations and various features of the tool, including search functionality. Each test case tests and shows some functionality. As described above, they can all be activated with a single command. In order to get familiar with all specific commands, please follow the steps as described below. To create your own viewer, check these examples to find what you want to accomplish.
 
 #### Test case 1
 This one is reserved for your variations and experiments after you have become familiar with test cases 2 to 5. For real database content ingest projects, you will use other folders (e.g. ```~/dbdipview/records/SIP/```).
@@ -175,7 +175,7 @@ Areas: Combinations of packages, empty SIARD file, and tables stored as CSV file
 Examine the contents of the ```TestAndDemo4``` folder and then build the EXT DDV package with table content and representation information. Follow the same steps as in the previous test case. Use arrows for navigation between commands. With an order file, the deployment and activation are simple. When we use the administrator menu, we must select and unpack the EXT DDV package, then select and deploy a SIARD package, and then upload the table content from EXT DDV. Before the activation, we can choose the redaction.
 
 #### Test case 5
-Scenario: Similar to the previous test case 4. Let's assume the AIP as our source of the packages is stored on the WORM device. Later we decide to update the viewer information. We do not change the original AIP, and we create a DDV package with updated queries.
+Scenario: Similar to the previous test case 4. Let's assume the AIP as our source of the packages is stored on the WORM device. Later we decide to update the viewer information. We do not change the original AIP, and we create a DDV package with updated queries. We also decide to add a VIEW now to be used with our new queries.
 
 Areas: Combinations of packages, empty SIARD file and tables stored as CSV files in an EXT DDV package, and additional DDV package with updated viewer configuration.
 

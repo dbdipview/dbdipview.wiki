@@ -1,5 +1,11 @@
 ### First Installation
-Prerequisites: a dedicated server with Ubuntu (e.g. 20.04 or 18.04 LTS), Apache2, PHP, PostgreSQL, openjdk-8-jre. Set up pg_hba.conf, apache2.conf and postgresql.conf. Create two database accounts: administrator (or use postgres) and end-user (e.g. ddvreader). Download the ZIP file from the master branch in GitHub and extract it in your $HOME. The last step is to  set Apache DocumentRoot:
+Prerequisites: a dedicated server with Ubuntu (e.g. 20.04 or 18.04 LTS), Apache2, PHP, PostgreSQL, openjdk-8-jre. Set up pg_hba.conf, apache2.conf and postgresql.conf. Create two database accounts: administrator (or use postgres) and end-user (e.g. ddvreader). Download the ZIP file from the master branch in GitHub and extract it in your $HOME, or simply use git:
+
+```
+cd ~ ; git clone https://github.com/dbdipview/dbdipview.git
+```
+
+The last step is to  set Apache DocumentRoot:
 ```
 cd /var/www/html
 sudo ln -s ~/dbdipview/www dbdipview

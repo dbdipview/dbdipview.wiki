@@ -4,7 +4,7 @@ Prerequisites: a dedicated server with Ubuntu (e.g. 20.04 or 18.04 LTS), Apache2
 cd /var/www/html
 sudo ln -s ~/dbdipview/www dbdipview
 ```
-Now open the configuration file for the administration module ```configa.txt``` and set the admin user name and password. Also, check the folder names and SIARD installer tool:
+Now open the configuration file for the administration module ```configa.txt``` and set the admin user name and password. Also, check the folder names and the path for the SIARD installer tool:
 ```
 $ cd ~/dbdipview/admin
 $ cp configa.txt.template configa.txt
@@ -81,9 +81,9 @@ We use the regression test cases with prepared folder structure and viewer infor
 This one is reserved for your variations and experiments after you have become familiar with test cases 2 to 5. For real database content ingest projects, you will use other folders (e.g. ```~/dbdipview/records/SIP/```).
 
 #### Test case 2
-Scenario: Creation of an extended viewer package (DDV EXT) with database data and viewer information. There is no need for a SIARD package.
+Scenario: Creation of an extended viewer package (DDV EXT) with database data and viewer information. There is no SIARD package involved.
 
-Areas: Queries, report title/subtitle, save the output as a CSV file, external files as LOBs in the file system and displayed as thumbnails or links, a test of various CSV input files, subselect with parameters, use of a view. 
+Areas: Queries, report title/subtitle, save the output as a CSV file, external files as LOBs in the file system are displayed as thumbnails or links, a test of various CSV input files, subselect with parameters, use of a VIEW. 
 
 After examining the contents of the ```TestAndDemo2``` folder, you could try to modify the ```queries.xml```. In this case, validate the content:
 ```
@@ -132,7 +132,7 @@ $ php ~/dbdipview/admin/menu.php -e
  ...
 ```
 #### Test case 3
-Scenario: We have two SIARD packages that are both deployed to a single database. Also, we create a viewer package (DDV) with viewer information to be used with its corresponding AIP packages with database contents.
+Scenario: We have two SIARD packages that are both deployed to a single database. Also, we create a viewer package (DDV) with viewer information to be used with this database content.
 
 Areas: Queries, use of search, dropdown search parameters, examples of SQL code, use of mandatory search parameters, use of BLOBs with RTF, pdf, and tiff, installation of more than one SIARD packages, selection of SIARD installer (DBPTK or SDIARD Suite).
 
@@ -141,7 +141,7 @@ Examine the contents of the ```TestAndDemo3``` folder and then build the DDV pac
 ```
 $ php ~/dbdipview/packager/createPackage.php -s ~/dbdipview/testing/TestAndDemo3 -t ~/dbdipview/records/DIP0 -n TestAndDemo3
 ```
-Copy the packages into the DIP0 folder. Also the SIARD packages are copied there.
+Copy the packages into the DIP0 folder. Also, the SIARD packages are copied there.
 ```
 $ cp ~/dbdipview/testing/TestAndDemo3/package/TestAndDemo3* ~/dbdipview/records/DIP0/
 $ cp ~/dbdipview/testing/TestAndDemo3/package/order* ~/dbdipview/records/DIP0/
@@ -168,7 +168,7 @@ $php ~/dbdipview/admin/menu.php -s
  ...
 ```
 #### Test case 4
-Scenario: The SIARD package contains only the structure of the database. The table content is in the EXT DDV package in CSV files.
+Scenario: The SIARD package contains only the structure of the database. The table content is in the EXT DDV package. A table is populated with the content of two CSV files.
 
 Areas: Combinations of packages, empty SIARD file, and tables stored as CSV files in an EXT DDV package.
 

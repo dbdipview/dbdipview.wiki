@@ -1,5 +1,5 @@
 ### First Installation
-Prerequisites: a dedicated server with Ubuntu (e.g. 20.04 or 18.04 LTS), Apache2, PHP, PostgreSQL, openjdk-8-jre. Set up pg_hba.conf, apache2.conf and postgresql.conf. Create two database accounts: administrator (or use postgres) and end-user (e.g. ddvreader). Download the ZIP file from the master branch in GitHub and extract it in your $HOME, or simply use git:
+Prerequisites: a dedicated server with Ubuntu (e.g. 20.04 or 18.04 LTS), Apache2, PHP, PostgreSQL, openjdk-8-jre. Set up ```pg_hba.conf```, ```apache2.conf``` and ```postgresql.conf```. Create two database accounts: administrator (or use postgres) and end-user (e.g. ddvreader). Download the ZIP file from the master branch in GitHub and extract it in your $HOME, or simply use git:
 
 ```
 cd ~ ; git clone https://github.com/dbdipview/dbdipview.git
@@ -38,13 +38,13 @@ Initialization. Creating: /home/ddv/dbdipview/records/DIP0unpacked/
 Now you are ready to use dbDIPview. For start, you can install the test and demo cases using the administration module and access the databases with access module.
 
 ### Automated installation of all test and demo cases
-You can install all TestAndDemo databases with a single command. First, the old databases will be deactivated and removed, then the packages will be rebuilt. The order files will be copied into the target folder, and finally, the databases will be deployed:
+You can install all TestAndDemo databases with a single command. First, the old databases will be deactivated and removed, then the packages will be rebuilt (i.e. "creation of AIP"). The order files will be copied into the target folder (i.e. "access request"), and finally, the databases will be deployed (i.e. "DIP available):
 ```
 $ ~/dbdipview/testing/run/run_all.sh
 ```
-Now you can use the browser to open http://yourHostName/dbdipview/login.htm and use the viewer with any of the Test And Demo databases. You can review and modify the test cases and deploy them again. 
+Now you can open http://yourHostName/dbdipview/login.htm in the browser and check the viewer with any of the Test And Demo databases. You can review and modify the test cases and deploy them again with ```run_all.sh```. This time you can use option -v to get a better overview. 
 
-To get more familiar with the deployment details, follow the step by step instructions below. But first, deactivate the databases as if you wanted to remove the DIP when its dissemination request is not valid anymore. Use the order workflow option -o, or fast command with -r for each order, or do:
+To get more familiar with the deployment details, follow the step by step instructions below on how to work with menu.php. But first, deactivate the databases as if you wanted to remove the DIP when its dissemination request is not valid anymore:
 ```
 $ ~/dbdipview/testing/run/run_all.sh -r
 ```
@@ -197,4 +197,4 @@ Examine the contents of the ```TestAndDemo6``` folder and then build the DDV pac
 ### User Access
 The entry point is the address http://yourHostName/dbdipview/login.htm where the user uses a drop-down menu to select the desired access to one of the databases that were installed with the public access.
 
-Alternatively, the user's redirection, e.g. from a web page, the archive finding aid or ordering system, to the dbDIPview server can be implemented with a target database id. In this case, the address is like http://yourHostName/dbdipview/login.htm?c=databaseid.
+Alternatively, the user's redirection to the dbDIPview server (from a web page, the archive finding aid, or ordering system) can be implemented with a target database id. In this case, the address is like http://yourHostName/dbdipview/login.htm?c=databaseid.

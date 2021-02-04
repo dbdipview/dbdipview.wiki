@@ -2,13 +2,13 @@
 Prerequisites: a dedicated server with Ubuntu (e.g. 20.04 or 18.04 LTS), Apache2, PHP, PostgreSQL, openjdk-8-jre. Set up ```pg_hba.conf```, ```apache2.conf``` and ```postgresql.conf```. Create two database accounts: administrator (or use postgres) and end-user (e.g. ddvreader). Download the ZIP file from the master branch in GitHub and extract it in your $HOME, or simply use git:
 
 ```
-cd ~ ; git clone https://github.com/dbdipview/dbdipview.git
+$ cd ~ ; git clone https://github.com/dbdipview/dbdipview.git
 ```
 
-The last step is to  set Apache DocumentRoot:
+and we can already set Apache DocumentRoot:
 ```
-cd /var/www/html
-sudo ln -s ~/dbdipview/www dbdipview
+$ cd /var/www/html
+$ sudo ln -s ~/dbdipview/www dbdipview
 ```
 Now open the configuration file for the administration module ```configa.txt``` and set the admin user name and password. Also, check the folder names and the path for the SIARD installer tool:
 ```
@@ -44,7 +44,7 @@ $ ~/dbdipview/testing/run/run_all.sh
 ```
 Now you can open http://yourHostName/dbdipview/login.htm in the browser and check the viewer with any of the Test And Demo databases. You can review and modify the test cases and deploy them again with ```run_all.sh```. This time you can use option -v to get a better overview. 
 
-To get more familiar with the deployment details, follow the step by step instructions below on how to work with menu.php. But first, deactivate the databases as if you wanted to remove the DIP when its dissemination request is not valid anymore:
+To get more familiar with the deployment details, follow the step by step instructions below on how to work with ```menu.php```. But first, deactivate the databases as if you wanted to remove the DIP when its dissemination request is not valid anymore:
 ```
 $ ~/dbdipview/testing/run/run_all.sh -r
 ```
@@ -80,7 +80,7 @@ Usage: php menu.php [OPTIONS]
 ```
 After setting up the database and the related viewer, users can access the data via the browser. In the end, the administration module allows us to deactivate the viewer and delete the restored copy of the database.
 
-### Examples 
+### Description of examples 
 We use the regression test cases with prepared folder structure and viewer information. They are intended to test various package combinations and various features of the tool, including search functionality. Each test case tests and shows some functionality. As described above, they can all be activated with a single command. In order to get familiar with all specific commands, please follow the steps as described below. To create your own viewer, check these examples to find what you want to accomplish.
 
 #### Test case 1
@@ -162,7 +162,7 @@ $ php ~/dbdipview/admin/menu.php -p order_TestAndDemo3.xml
 ##### Method 2: 
 Manual installation. Here we have two SIARD files and a related DDV package. We execute all these steps in a sequence. Note that we need to select and install each SIARD package. We have to choose to select the SIARD installer, however, the test cases are tested with DBPTK. But first, a dbDIPview package has to be selected as it keeps the information about which schemas need to be granted the access rights. And the same package is also used for access activation.
 ```
-$php ~/dbdipview/admin/menu.php -s
+$ php ~/dbdipview/admin/menu.php -s
  dbDIPview administration tool 
  c  Show current configuration
  d  Enter database container name

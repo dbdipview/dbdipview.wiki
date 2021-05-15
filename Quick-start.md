@@ -1,5 +1,5 @@
 ### First Installation
-Prerequisites: a dedicated server with Ubuntu (e.g. 20.04 or 18.04 LTS), Apache2, PHP, PostgreSQL, openjdk-8-jre. Set up ```pg_hba.conf```, ```apache2.conf``` and ```postgresql.conf```. Create two database accounts: administrator (or use postgres) and end-user (e.g. ddvreader). Download the ZIP file from the master branch in GitHub and extract it in your $HOME, or simply use git:
+Prerequisites: a dedicated server with Ubuntu (e.g. 20.04 or 18.04 LTS), Apache2, PHP, PostgreSQL, OpenJDK-8-JRE. Set up ```pg_hba.conf```, ```apache2.conf``` and ```postgresql.conf```. Create two database accounts: administrator (or use postgres) and end-user (e.g. ddvreader). Download the ZIP file from the master branch in GitHub and extract it in your $HOME, or simply use git:
 
 ```
 $ cd ~ ; git clone https://github.com/dbdipview/dbdipview.git
@@ -25,7 +25,7 @@ $ cp confighdr.txt.template confighdr.txt
 $ editor confighdr.txt
 ```
 
-Start the administrator menu for the first time and let it complete the set up. For example:
+Start the administrator menu for the first time and let it complete the setup. For example:
 ```
 $ cd ~
 $ php ~/dbdipview/admin/menu.php
@@ -35,16 +35,16 @@ Initialization. Creating: /home/ddv/dbdipview/www/data/config.json
 Initialization. Creating: /home/ddv/dbdipview/records/DIP0/
 Initialization. Creating: /home/ddv/dbdipview/records/DIP0unpacked/
 ```
-Now you are ready to use dbDIPview. For start, you can install the test and demo cases using the administration module and access the databases with access module.
+Now you are ready to use dbDIPview. To start, you can install the test and demo cases using the administration module and access the databases with the access module.
 
 ### Automated installation of all test and demo cases
-You can install all TestAndDemo databases with a single command. First, the old databases will be deactivated and removed, then the packages will be rebuilt (i.e. "creation of AIP"). The order files will be copied into the target folder (i.e. "access request"), and finally, the databases will be deployed (i.e. "DIP available):
+For the TestAndDemo databases, you can create the packages and install them with a single command. First, the old databases will be deactivated and removed, then the packages will be rebuilt (i.e. "creation of AIP"). The packages will be copied into the target folder, and finally, the databases will be deployed (i.e. "DIP available):
 ```
 $ ~/dbdipview/testing/run/run_all.sh
 ```
 Now you can open http://yourHostName/dbdipview/login.htm in the browser and check the viewer with any of the Test And Demo databases. You can review and modify the test cases and deploy them again with ```run_all.sh```. This time you can use option -v to get a better overview. 
 
-To get more familiar with the deployment details, follow the step by step instructions below on how to work with ```menu.php```. But first, deactivate the databases as if you wanted to remove the DIP when its dissemination request is not valid anymore:
+To get more familiar with the deployment details, follow the step-by-step instructions below on how to work with ```menu.php```. But first, deactivate the databases as if you wanted to remove the DIP when its dissemination request is not valid anymore:
 ```
 $ ~/dbdipview/testing/run/run_all.sh -r
 ```
@@ -81,15 +81,14 @@ Usage: php menu.php [OPTIONS]
 After setting up the database and the related viewer, users can access the data via the browser. In the end, the administration module allows us to deactivate the viewer and delete the restored copy of the database.
 
 ### Description of examples 
-We use the regression test cases with prepared folder structure and viewer information. They are intended to test various package combinations and various features of the tool, including search functionality. Each test case tests and shows some functionality. As described above, they can all be activated with a single command. In order to get familiar with all specific commands, please follow the steps as described below. To create your own viewer, check these examples to find what you want to accomplish.
+We use the regression test cases with prepared folder structure and viewer information. They are intended to test various package combinations and various features of the tool, including search functionality. Together with building and installing the packages, each test case tests and demonstrates some functionality of the database access. The databases can all be activated with a single command. In order to get familiar with all options, please follow the steps described below. To configure your own database viewer, check these examples to find the pieces you will need as examples.
 
-#### Test case 1
-This one is reserved for your variations and experiments after you have become familiar with test cases 2 to 5. For real database content ingest projects, you will use other folders (e.g. ```~/dbdipview/records/SIP/```).
+The examples are available in folder ```~/dbdipview/testing```. For real database content ingest projects, you will use other folders (e.g. ```~/dbdipview/records/SIP/```).
 
 #### Test case 2
 Scenario: Creation of an extended viewer package (DDV EXT) with database data and viewer information. There is no SIARD package involved.
 
-Areas: Queries, report title/subtitle, save the output as a CSV file, external files as LOBs in the file system are displayed as thumbnails or links, a test of various CSV input files, subselect with parameters, use of a VIEW. 
+Areas: Queries, report title/subtitle, save the output as a CSV file, external files as LOBs in the file system are displayed as thumbnails or links, a test of various CSV input files, subselect with parameters, use of a VIEW, database column descriptions are shown as infotip. 
 
 After examining the contents of the ```TestAndDemo2``` folder, you could try to modify the ```queries.xml```. In this case, validate the content:
 ```
@@ -198,3 +197,5 @@ Examine the contents of the ```TestAndDemo6``` folder and then build the DDV pac
 The entry point is the address http://yourHostName/dbdipview/login.htm where the user uses a drop-down menu to select the desired access to one of the databases that were installed with the public access.
 
 Alternatively, the user's redirection to the dbDIPview server (from a web page, the archive finding aid, or ordering system) can be implemented with a target database id. In this case, the address is like http://yourHostName/dbdipview/login.htm?c=databaseid.
+
+The third possibility is to use database and viewer names: http://yourHostName/dbdipview/login.htm?d=db&v=viewer. For some scenarios, it may be beneficial that a database can be installed in more than one instance (e.g. redacted and complete), and different viewers can be used for the same database (e.g. simple and advanced).

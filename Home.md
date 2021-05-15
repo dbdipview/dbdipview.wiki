@@ -33,10 +33,7 @@ One of the alternative solutions is to store these queries in a way that enables
 * In the results pane, for a single report output of one or more different queries is displayed, and each is preceded by a title and a subtitle (or short explanation text). Users may sort the lines based on a selected column, and columns may also be removed. It is possible to link a column value as a parameter to another report. The data can be exported as a CSV file for further analysis and graphical representation in a spreadsheet program.
 
 ## The Benefits
-* PHP code of the viewer module can be easily adapted if the technology changes
-* Simple technology minimizes the dependencies and increases maintainability, technical robustness, and supportability for long-term use
-* PHP code simplifies security audit if it is requested before deployment into the archival environment
-* The quality of the ingested data in the SIP can be tested during the ingest process
+* The quality of ingested data in the SIP is tested during the pre-ingest and ingest process when we prepare the rendering information
 * After the ingest, no further expert involvement is needed for future use of the content because the tool is archival personnel friendly and allows unattended deployment
 * The configurable interface enables mimicking the reporting part of the original application
 * Links to external files are possible from column data
@@ -45,3 +42,6 @@ One of the alternative solutions is to store these queries in a way that enables
 * Preconfigured end-user friendly browser user interface
 * The end-user can download the result of a query as a CSV file
 * It is possible to combine and link the results, i.e., jump from one report to another one with detailed information
+* Database column descriptions are shown as infotip
+* Simple technology minimizes the dependencies and increases maintainability, technical robustness, and supportability for long-term use
+* PHP code simplifies security audit if it is requested before deployment into the archival environment

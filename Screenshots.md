@@ -1,10 +1,13 @@
-These screenshots are a short extract from the Test and Demo environment.  
+These screenshots are a short extract from the Test and Demo environment. The test cases can be installed with a single command.  
 
 Database selection. Only databases marked as public are listed. The others are accessed with a token.
 ![Database selection](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Menu1.png)
 
-For a selected database, a list of available queries is shown.
+For a selected database, a menu with available queries is shown. On the right, the additional metadata from two sources can be displayed.
 ![The queries](https://github.com/dbdipview/dbdipview/blob/master/docs/images/QuerySelection.png)
+
+The menu can also be configured as a nested tree view.
+![TreeView](https://github.com/dbdipview/dbdipview/blob/master/docs/images/TreeViewMenu.png)
 
 An example of a simple search screen. The result pane appears below.
 ![Report 1](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Search1.png)
@@ -20,3 +23,7 @@ An example with LOBs in external files.
 
 A different type of report. Use of BLOBs. Help screen.
 ![BLOBs](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Search4.png)
+
+Database column descriptions may be part of the original database configuration or can be set at database installation as part of representation information to improve usability.
+
+![ColumnDescriptions](https://github.com/dbdipview/dbdipview/blob/master/docs/images/ColumnDescription.png)

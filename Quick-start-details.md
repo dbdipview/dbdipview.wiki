@@ -1,12 +1,12 @@
-### Deactivation of Test and Demo databases
+### Deactivation of test and demo databases
 
-To get more familiar with the details, follow the step-by-step instructions below on how to work with ```menu.php```. But first, deactivate the databases as if you wanted to remove the DIP when its dissemination request is not valid anymore:
+To get more familiar with the details, follow the step-by-step instructions below on how to work with ```menu.php```. But first, deactivate the test and demo databases as we will install them later manually to demonstrate various details:
 ```
 $ ~/dbdipview/testing/run/run_all.sh -r
 ```
 
 ### Creation of a dbDIPview package
-More package combinations are possible for single access, but this is a typical and most simple scenario:
+A database can be stored in a separate package and the dbDIPview package stores the representation information. Or, a dbDIPview package contains the database data and the representation information. More package combinations are possible for single access, but this is a typical and most simple scenario:
 
 * One viewer configuration package is created for one database. Nevertheless, we can use it with other databases with the same structure.
 * To prepare a viewer, we have to create ```queries.xml``` based on the template in the folder ```dbdipview/packager```, and a configuration file ```list.txt```. Both files are stored in a dbDIPview viewer package (aka DDV).
@@ -115,7 +115,7 @@ Quick installation (as described in the previous test case):
 $ php ~/dbdipview/admin/menu.php -p order_TestAndDemo3.xml
 ```
 ##### Method 2: 
-Manual installation. Here we have two SIARD files and a related DDV package. We execute all these steps in a sequence. Note that we need to select and install each SIARD package. We have to choose to select the SIARD installer, however, the test cases are tested with DBPTK. But first, a dbDIPview package has to be selected as it keeps the information about which schemas need to be granted the access rights. And the same package is also used for access activation.
+Manual installation. Here we have two SIARD files and a related DDV package. We execute all these steps in a sequence. Note that we need to select and install each SIARD package. We have to choose to select the SIARD installer, however, the test cases are tested with DBPTK. But first, a dbDIPview package has to be selected as it keeps the information about which schemas need to be granted access rights. And the same package is also used for access activation.
 ```
 $ php ~/dbdipview/admin/menu.php -s
  dbDIPview administration tool 
@@ -152,6 +152,6 @@ Examine the contents of the ```TestAndDemo6``` folder and then build the DDV pac
 ### User Access
 The entry point is the address http://yourHostName/dbdipview/login.htm where the user uses a drop-down menu to select the desired access to one of the databases that were installed with the public access.
 
-Alternatively, the user's redirection to the dbDIPview server (from a web page, the archive finding aid, or ordering system) can be implemented with a target database id. In this case, the address is like http://yourHostName/dbdipview/login.htm?c=databaseid.
+Alternatively, the user's redirection to the dbDIPview server (from a web page, the archive finding aid, or the ordering system) can be implemented with a target database id. In this case, the address is like http://yourHostName/dbdipview/login.htm?c=databaseid.
 
 The third possibility is to use database and viewer names: http://yourHostName/dbdipview/login.htm?d=db&v=viewer. For some scenarios, it may be beneficial that a database can be installed in more than one instance (e.g. redacted and complete), and different viewers can be used for the same database (e.g. simple and advanced).

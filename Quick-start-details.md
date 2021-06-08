@@ -6,7 +6,7 @@ $ ~/dbdipview/testing/run/run_all.sh -r
 ```
 
 ### Creation of a dbDIPview package
-A database can be stored in a separate package and the dbDIPview package stores the representation information. Or, a dbDIPview package contains the database data and the representation information. More package combinations are possible for single access, but this is a typical and most simple scenario:
+A database can be stored in a separate SIARD package and the dbDIPview package stores the representation information. Or, a dbDIPview package contains the database data (CSV) and the representation information. More package combinations are possible for single access, but this is a typical and most simple scenario:
 
 * One viewer configuration package is created for one database. Nevertheless, we can use it with other databases with the same structure.
 * To prepare a viewer, we have to create ```queries.xml``` based on the template in the folder ```dbdipview/packager```, and a configuration file ```list.txt```. Both files are stored in a dbDIPview viewer package (aka DDV).

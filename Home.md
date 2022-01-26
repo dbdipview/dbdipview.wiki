@@ -37,6 +37,7 @@ One of the alternative solutions is to store these queries in a way that enables
 * After the ingest, no further expert involvement is needed for future use of the content because the tool is archival personnel friendly and allows unattended deployment
 * The configurable interface enables mimicking the reporting part of the original application
 * Links to external files are possible from column data
+* Table content and external files can be added to existing DIPp, thus eliminating the need for redeployment.
 * Database restoration can be done from SIARD files (via external tools SIARD Suite or DBPTK) or packages with CSV files
 * Redaction of database tables can be configured as part of representation information to be carried out during deployment
 * Preconfigured end-user friendly browser user interface

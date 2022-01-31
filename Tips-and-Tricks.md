@@ -1,4 +1,7 @@
-# DIPp incremental update
+### How do I write the queries?
+First, create a package (DDV or EXT DDV) with a dummy `queries.xml` file and install the database. The reports that lists all the tables is already ready for use. Now edit the queries file in the data `www/data` folder and you can check them immediately. You can get the queries from the original database environment or use a query builder. Figure out what is expected use in the far future. Use double-quote characters for the database objects to prevent any ambiguity. First, get the output that you want, and then decide which fields could be used for search criteria. The same search criteria are propagated to more queries as part of a report. Additionally, drill-down is possible from a column value to another report. Note that the same package with representation information can be used with different data packages if they have the same structure. Do not forget to copy the queries from `www/data` before you delete that file.
+
+### DIPp incremental update
 
 In some real-life scenarios, we get additional records from the creator for the same database. For example, CSV files and attachments for every calendar year. Then, we can create a new ext DDV package, or update the existing one. In later case, the main change would be in the list.txt files, where we add lines with new CSV and attachments files. 
 
@@ -10,12 +13,12 @@ The steps to update DIPp:
   Instead of 001, you can use your naming convention. Only lines starting with keywords TABLE or BFILES are allowed. 
 
 - copy this file into the folder of the existing activated package, e.g. 
-  `dbdipview/records/DIP0unpacked/<viewer>/metadata `
+  `dbdipview/records/DIP0unpacked/<viewer>/metadata`
 
 - copy data files (CSV files and compressed attachments) to 
-  `dbdipview/records/DIP0unpacked/<viewer>/data `
+  `dbdipview/records/DIP0unpacked/<viewer>/data`
 
 - execute menu.php with an option that will allow you to select the additional list file and deploy the new data 
-  `php menu.php -l `
+  `php menu.php -l`
 
 The structure of the CSV data should not differ from the previous CSV files. When we create them from the original system we need to take care that only new data are exported.

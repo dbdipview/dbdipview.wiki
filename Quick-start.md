@@ -50,8 +50,10 @@ $ ~/dbdipview/testing/run/run_all.sh -r
 ```
 
 ### User Access
-The entry point is the address http://yourHostName/dbdipview/login.htm where the user uses a drop-down menu to select the desired access to one of the databases that were installed with the public access.
+The entry point is the address http://yourHostName/dbdipview where the user uses a drop-down menu to select the desired access to one of the databases that were installed with the public access.
 
-Alternatively, the user's redirection to the dbDIPview server (from a web page, the archive finding aid, or the ordering system) can be implemented with a target database id. In this case, the address is like http://yourHostName/dbdipview/login.htm?c=databaseid.
+Alternatively, the user's redirection to the dbDIPview server (from a web page, the archive finding aid, or the ordering system) can be implemented with a (secret) id. In this case, the address of a specific deployed database is like http://yourHostName/dbdipview/login.htm?c=databaseid.
 
-The third possibility is to use database and viewer names: http://yourHostName/dbdipview/login.htm?d=db&v=viewer. For some scenarios, it may be beneficial that a database can be installed in more than one instance (e.g. redacted and complete), or different viewers need to be used for the same database (e.g. simple and advanced).
+The third possibility is to use database and viewer names: http://yourHostName/dbdipview/login.htm?d=db&v=viewer. 
+
+For some scenarios, it may be beneficial that a database can be installed in more than one instance (e.g. redacted and complete), or different viewers need to be used for the same database (e.g. simple and advanced).

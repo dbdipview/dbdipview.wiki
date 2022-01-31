@@ -1,9 +1,6 @@
 ### Long term compatibility
 The code does not depend on any special framework and a minimalist approach was pursued. The danger is in stored database queries – they should be free of any SQL dialect to minimize compatibility issues.
 
-### How do I write the queries?
-First, create a package (DDV or EXT DDV) with a dummy queries.xml file and install the database. Now edit the queries file in the data www/data folder and you can check them immediately. You can get the queries from the original database environment or use a query builder. Figure out what is expected use in the far future. Use double-quote characters for the database objects to prevent any ambiguity. First, get the output that you want, and then decide which fields could be used for search criteria. The same search criteria are propagated to more queries as part of a report. Additionally, drill-down is possible from a column value to another report. Note that the same package with representation information can be used with different data packages if they have the same structure. Do not forget to copy the queries from www/data before you delete that file.
-
 ### Is there a debug mode?
 In the access module, the issues with errors in your SQL statements and configuration settings (queries.xml) can easily be resolved in debug mode. It has to be activated before the database is selected (e.g. http://server/dbdipview/login.htm?debug=123). The value for the debug parameter can be changed in the www/config.txt file. Command-line utilities also have a debug option for more detailed output. 
  

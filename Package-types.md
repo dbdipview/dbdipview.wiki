@@ -42,8 +42,8 @@ This package is not needed with a pair consisting of SIARD and DDV packages. It 
 (optional) viewer information (needed if there is no DDV package)  
 * Created by: dbDIPview administrator (see createPackage.php)  
 
-#### Some examples of combinations:
-The typical scenario is the one with a pair consisting of SIARD and DDV, but there may be a need for some other scenario as well. The self-explanatory examples are in the test suite. 
+#### Combining the packages
+The typical scenario is the one with a pair consisting of SIARD and DDV, but there may be a need for some other scenario as well. The self-explanatory examples are in the test suite:
 
 | Package combination | Example  |
 | ------------------- | -------- |

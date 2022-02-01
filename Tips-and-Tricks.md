@@ -1,5 +1,13 @@
 ### How do I write the queries?
-First, create a package (DDV or EXT DDV) with a dummy `queries.xml` file and install the database. The reports that lists all the tables is already ready for use. Now edit the queries file in the data `www/data` folder and you can check them immediately. You can get the queries from the original database environment or use a query builder. Figure out what is expected use in the far future. Use double-quote characters for the database objects to prevent any ambiguity. First, get the output that you want, and then decide which fields could be used for search criteria. The same search criteria are propagated to more queries as part of a report. Additionally, drill-down is possible from a column value to another report. Note that the same package with representation information can be used with different data packages if they have the same structure. Do not forget to copy the queries from `www/data` before you delete that file.
+First, create a package (DDV or EXT DDV) with a dummy `queries.xml` file and deploy it. The first report that lists all the tables is already ready for use. 
+- Now edit the queries file in the data `www/data` folder and check them immediately. You can get the queries from the original database environment or use a query builder. Imitate the original application or work on what is expected use in the future.
+- Use double-quote characters for the database objects to prevent any ambiguity. Start with simple SELECT * FROM ...
+- First, get the output that you want, and then decide which fields will be used for search criteria.
+- Compare the results with the original application, and let the original user (the creator) test your work.
+- Note that the same package with representation information can be used with different data packages if they have the same structure. 
+- Do not forget to copy the queries from `www/data` before you uninstall that database. 
+- When typing command in `menu.php` becomes time consuming, create an `order.xml` file.
+- Do not forget to check the the Test and Demo examples!
 
 ### DIPp incremental update
 
@@ -10,15 +18,12 @@ We may already have a huge DIPp up and running and do not want to delete it and 
 The steps to update DIPp: 
 
 - create list001.txt 
-  Instead of 001, you can use your naming convention. Only lines starting with keywords TABLE or BFILES are allowed. 
-
+  Instead of 001, you can use your naming convention; allowed content are lines starting with keywords TABLE or BFILES
 - copy this file into the folder of the existing activated package, e.g. 
   `dbdipview/records/DIP0unpacked/<viewer>/metadata`
-
 - copy data files (CSV files and compressed attachments) to 
   `dbdipview/records/DIP0unpacked/<viewer>/data`
-
-- execute menu.php with an option that will allow you to select the additional list file and deploy the new data 
+- execute menu.php with an option that will allow you to select the additional list file and deploy the new data
   `php menu.php -l`
 
 The structure of the CSV data should not differ from the previous CSV files. When we create them from the original system we need to take care that only new data are exported.

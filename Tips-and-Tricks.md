@@ -11,13 +11,11 @@ First, create a package (DDV or EXT DDV) with a dummy `queries.xml` file and dep
 
 ### DIPp incremental update
 
-In some real-life scenarios, we get additional records from the creator for the same database. For example, CSV files and attachments for every calendar year. Then, we can create a new ext DDV package, or update the existing one. In later case, the main change would be in the list.txt files, where we add lines with new CSV and attachments files. 
+In some scenarios, we are getting additional records from the creator for the same database. For example, we receive CSV files and attachments for every calendar year. Then, we can create a new ext DDV package, or update the existing one. In later case, the main change would be in the `list.txt` file, where we add lines with new CSV and attachments files. The structure of the CSV data should not differ from the previous CSV files. When we create them from the original system we need to take care that only new data are exported.
 
-We may already have a huge DIPp up and running and do not want to delete it and re-deploy the packages. It is possible to deploy the new data only. 
+In case there is a huge DIPp up and running, we might not want to delete it and re-deploy the packages from new AIP. Fortunatley, it is possible to incrementally deploy the new data only. Follow these simple steps: 
 
-The steps to update DIPp: 
-
-- create list001.txt 
+- create `list001.txt `
   Instead of 001, you can use your naming convention; allowed content are lines starting with keywords TABLE or BFILES
 - copy this file into the folder of the existing activated package, e.g. 
   `dbdipview/records/DIP0unpacked/<viewer>/metadata`
@@ -25,5 +23,3 @@ The steps to update DIPp:
   `dbdipview/records/DIP0unpacked/<viewer>/data`
 - execute menu.php with an option that will allow you to select the additional list file and deploy the new data
   `php menu.php -l`
-
-The structure of the CSV data should not differ from the previous CSV files. When we create them from the original system we need to take care that only new data are exported.

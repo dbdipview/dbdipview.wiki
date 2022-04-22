@@ -10,19 +10,19 @@ and we can already set Apache DocumentRoot:
 $ cd /var/www/html
 $ sudo ln -s ~/dbdipview/www dbdipview
 ```
-Now open the configuration file for the administration module ```configa.txt``` and set the admin user name and password. Also, check the folder names and the path for the SIARD installer tool:
+Now open the configuration file for the administration module ```configa.php``` and set the admin user name and password. Also, check the folder names and the path for the SIARD installer tool:
 ```
 $ cd ~/dbdipview/admin
-$ cp configa.txt.template configa.txt
-$ editor configa.txt
+$ cp configa.php.template configa.php
+$ editor configa.php
 ```
-To enable access, edit ```config.txt``` and set the end-user with read-only rights. Then, change the title text in the ```confighdr.txt``` file. 
+To enable access, edit ```config.php``` and set the end-user with read-only rights. Then, change the title text in the ```confighdr.php``` file. 
 ```
-$ cd ~/dbdipview/www
-$ cp config.txt.template config.txt
-$ editor config.txt
-$ cp confighdr.txt.template confighdr.txt
-$ editor confighdr.txt
+$ cd ~/dbdipview/www/config
+$ cp config.php.template config.php
+$ editor config.php
+$ cp confighdr.php.template confighdr.php
+$ editor confighdr.php
 ```
 
 Start the administrator menu for the first time and let it complete the setup. For example:

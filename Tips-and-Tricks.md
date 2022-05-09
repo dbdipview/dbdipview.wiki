@@ -21,5 +21,5 @@ In case there is a huge DIPp up and running, we might not want to delete it and 
   `dbdipview/records/DIP0unpacked/<viewer>/metadata`
 - copy data files (CSV files and compressed attachments) to 
   `dbdipview/records/DIP0unpacked/<viewer>/data`
-- execute menu.php with an option that will allow you to select the additional list file and deploy the new data
-  `php menu.php -l`
+- execute `menu.php` with an option that will allow you to select the additional list file and deploy the new data
+  `php menu.php -L`

@@ -25,5 +25,7 @@ A different type of report. Use of BLOBs. Help screen.
 ![BLOBs](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Search4.png)
 
 Database column descriptions may be part of the original database configuration or can be set at database installation as part of representation information to improve usability.
-
 ![ColumnDescriptions](https://github.com/dbdipview/dbdipview/blob/master/docs/images/ColumnDescription.png)
+
+A configurable multi-column view allows for customized renedering. Customized look&feel is based on a local css file.
+![Multi-column view](https://github.com/dbdipview/dbdipview/blob/master/docs/images/ListMC.png)

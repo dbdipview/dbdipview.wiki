@@ -7,19 +7,19 @@ testing/run/run_all.sh -r
 ```
 
 ### Creation of a dbDIPview package
-A database can be stored in a separate SIARD package and the dbDIPview package stores the representation information. Or, a dbDIPview package contains the database data (CSV) and the representation information. More package combinations are possible for single access, but this is a typical and most simple scenario:
+A database can be stored in a separate SIARD package and the dbDIPview package (DDV) stores the representation information. Or, a dbDIPview package (DDV EXT) contains the database data (CSV) and the representation information. More package combinations are possible for single access, but this is a typical and most simple scenario:
 
 * One viewer configuration package is created for one database. Nevertheless, it can be used with other databases with the same structure.
-* To prepare a viewer, we have to create ```queries.xml``` based on the template in the folder ```dbdipview/packager```, and a configuration file ```list.txt```. Both files are stored in a dbDIPview viewer package (aka DDV).
+* To prepare a viewer, we create ```queries.xml```, and a configuration file ```list.txt```. Both files will be part of dbDIPview viewer package.
 
 ### Deployment of a single database
 The administration menu allows us to do step by step operations like:
 * Define the target database.
 * Select the desired package to be deployed.
 * Restore the database content (using the SIARD package or CSV, or dedicated external tool). 
-* Unpack and activate the corresponding dbDIPview viewer package. 
+* Unpack and activate the corresponding dbDIPview viewer package (DDV or DDV EXT). 
 
-All available options are available with option -a, even though there is no need to use them in such a way:
+All available options can be shown with option -a:
 ```
 php admin/menu.php -a
 ```
@@ -45,8 +45,16 @@ The examples are available in folder ```testing```. More details about the test 
 #### Test case 2
 Scenario: Creation of an extended viewer package (DDV EXT) with database data and viewer information. There is no SIARD package involved.
 
-Areas: Queries, report title/subtitle, save the output as a CSV file, external files as LOBs in the file system are displayed as thumbnails or links, a test of various CSV input files, subselect with parameters, use of a VIEW, database column descriptions are shown as infotip, use of multiple-column
-view and pre-set default view. 
+Functionalities: 
+* use of queries, 
+* report title/subtitle, 
+* save the output as a CSV file, 
+* external files as LOBs in the file system are displayed as thumbnails or links, 
+* a test of various CSV input files, 
+* subselect with parameters from the main search pane,
+* use of a VIEW, 
+* database column descriptions are shown as infotip, 
+* use of multiple-column view and pre-set default view. 
 
 After examining the contents of the ```TestAndDemo2``` folder, you could try to modify the ```queries.xml```. Then you can validate the content:
 ```
@@ -97,7 +105,15 @@ php admin/menu.php -e
 #### Test case 3
 Scenario: We have two SIARD packages that are both deployed to a single database, and a viewer package (DDV) with viewer information to be used with this database content.
 
-Areas: Queries, use of search, dropdown search parameters, examples of SQL code, use of mandatory search parameters, use of BLOBs with RTF, pdf, and tiff, installation of more than one SIARD packages, selection of SIARD installer (DBPTK or SDIARD Suite).
+Functionalities:  
+* use of queries, 
+* use of search, 
+* dropdown search parameters, 
+* examples of SQL code, 
+* use of mandatory search parameters, 
+* use of BLOBs with RTF, pdf, and tiff, 
+* installing of more than one SIARD packages, 
+* selection of SIARD installer (DBPTK or SDIARD Suite).
 
 Examine the contents of the ```TestAndDemo3``` folder and then build the DDV package with representation information:
 
@@ -133,27 +149,37 @@ php admin/menu.php -s
 #### Test case 4
 Scenario: The SIARD package contains only the structure of the database. The table content is in the EXT DDV package. A table is populated with the content of two CSV files.
 
-Areas: Combinations of packages, empty SIARD file, and tables stored as CSV files in an EXT DDV package.
+Functionalities: 
+* combinations of packages, 
+* SIARD file contains only the database structure, 
+* and tables stored as CSV files in an EXT DDV package.
 
 Examine the contents of the ```TestAndDemo4``` folder and then build the EXT DDV package with table content and representation information. Follow the same steps as in the previous test case. Use arrows for navigation between commands. With an order file, the deployment and activation are simple. When we use the administrator menu, we must select and unpack the EXT DDV package, then select and deploy a SIARD package, and then upload the table content from EXT DDV. Before the activation, we can choose the redaction.
 
 #### Test case 5
 Scenario: Similar to the previous test case 4. Let's assume the AIP as our source of the packages is stored on the WORM device. Later we decide to update the viewer information. We do not change the original AIP, and we create a DDV package with updated queries. We also decide to add a VIEW now to be used with our new queries.
 
-Areas: Combinations of packages, empty SIARD file and tables stored as CSV files in an EXT DDV package, and additional DDV package with updated viewer configuration.
+Functionalities: 
+* combinations of packages, 
+* SIARD file with database structure, the tables are stored as CSV files in an EXT DDV package, 
+* introducing of an additional DDV package with updated viewer configuration.
 
 Examine the contents of the ```TestAndDemo5``` folder and then build the DDV package with representation information. Follow the same steps as in previous test cases.
 
 #### Test case 6
 Scenario: A database is already up and running as a result of separate installation ( e.g. other TestAndDemo). We just want to use a separate access package (DDV) with a different set of queries.
 
-Areas: Combinations of packages.
+Functionalities: 
+* more combinations of packages,
+* main query and subqueries without SQL allow for better formatting of the output report (with title and subtitle text).
 
 Examine the contents of the ```TestAndDemo6``` folder and then build the DDV package with representation information. Follow the same steps as in previous test cases.
 
 ### User Access
-The entry point is the address http://yourHostName/dbdipview/login.htm where the user uses a drop-down menu to select the desired access to one of the databases that were installed with the public access.
+The entry point is the address http://yourHostName/dbdipview where the user uses a drop-down menu to select the desired access to one of the databases that were installed with the public access.
 
-Alternatively, the user's redirection to the dbDIPview server (from a web page, the archive finding aid, or the ordering system) can be implemented with a target database id. In this case, the address is like http://yourHostName/dbdipview/login.htm?c=databaseid.
+Alternatively, the user's redirection to a specific database on the dbDIPview server (from a web page, the archive finding aid, or the ordering system) can be implemented with a special code. In this case, the address is like http://yourHostName/dbdipview/login.htm?c=databasecode.
 
 The third possibility is to use database and viewer names: http://yourHostName/dbdipview/login.htm?d=db&v=viewer. For some scenarios, it may be beneficial that a database can be installed in more than one instance (e.g. redacted and complete), and different viewers can be used for the same database (e.g. simple and advanced).
+
+It is possible to enforce this behavior by setting the value of ```loginMenuLevel``` in file ```config/confighdr.php```.

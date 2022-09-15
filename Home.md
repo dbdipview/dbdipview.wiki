@@ -1,4 +1,4 @@
-# Why our institution needs dbDIPview
+# dbDIPview - a database DIP viewer
 
 dbDIPview provides parallel access to multiple archived databases for non-technical end-users. It offers a way to configure and store access information. It deals with 
 

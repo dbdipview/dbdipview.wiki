@@ -7,16 +7,16 @@ testing/run/run_all.sh -r
 ```
 
 ### Creation of a dbDIPview package
-A database can be stored in a separate SIARD package and the dbDIPview package (DDV) stores the representation information. Or, a dbDIPview package (DDV EXT) contains the database data (CSV) and the representation information. More package combinations are possible for single access, but this is a typical and most simple scenario:
+A database can be stored in a separate SIARD package and the dbDIPview package (DDV) stores the representation information. Or, an extended viewer package (DDV EXT) contains the database data (CSV) and the representation information. More package combinations are possible for single access, but this is a typical and most simple scenario:
 
 * One viewer configuration package is created for one database. Nevertheless, it can be used with other databases with the same structure.
 * To prepare a viewer, we create ```queries.xml```, and a configuration file ```list.txt```. Both files will be part of dbDIPview viewer package.
 
 ### Deployment of a single database
-The administration menu allows us to do step by step operations like:
+The administration menu allows us to do step-by-step operations like:
 * Define the target database.
 * Select the desired package to be deployed.
-* Restore the database content (using the SIARD package or CSV, or dedicated external tool). 
+* Restore the database content (using the SIARD package or CSV, or a dedicated external tool). 
 * Unpack and activate the corresponding dbDIPview viewer package (DDV or DDV EXT). 
 
 All available options can be shown with option -a:
@@ -40,7 +40,7 @@ After setting up the database and the related viewer, users can access the data 
 ### Description of examples 
 The regression test cases with prepared folder structure and viewer information are intended to test various package combinations and various features of the tool. Together with building and installing the packages, each test case tests and demonstrates some functionality of the database access. The databases can also all be activated with a single command. In order to get familiar with all options, please follow the steps described below. To configure your own database viewer, check these examples to find the pieces you will need as examples.
 
-The examples are available in folder ```testing```. More details about the test packages content are here: [Package-types](../Package-types). For real database content ingest projects, you will use other folders (e.g. ```~/dbdipview/records/SIP/```).
+The examples are available in folder ```testing```. More details about the test packages content are here: [Package-types](../Package-types). For real database content ingest projects, other folders will be used.
 
 #### Test case 2
 Scenario: Creation of an extended viewer package (DDV EXT) with database data and viewer information. There is no SIARD package involved.
@@ -72,7 +72,7 @@ cp testing/TestAndDemo2/package/order* records/DIP0/
 ```
 Now we are ready to deploy the DDV EXT package with the administrator menu.
 
-##### Method 1:
+##### Method 1 
 In case we have automated order processing in place, at a certain stage, the content of the AIP is made available for deployment as a database DIP. An additional file should be created at this stage to enable quick installation with a single command, like in this example:
 
 ```
@@ -88,7 +88,7 @@ php admin/menu.php -o
  od (Order) remove
  ...
 ```
-##### Method 2: 
+##### Method 2 
 Manual installation is usually used for testing the new packages step by step. In the stage of preparing a new package, it is convenient to have some control and feedback for each step. If redaction is enabled (as is the case in this example), we can trigger it before activating access.
 ```
 php admin/menu.php -e
@@ -127,12 +127,12 @@ cp testing/TestAndDemo3/package/order* records/DIP0/
 ```
 Now we start deployment with the administrator menu.
 
-##### Method 1:
+##### Method 1
 Quick installation (as described in the previous test case):
 ```
 php admin/menu.php -p order_TestAndDemo3.xml
 ```
-##### Method 2: 
+##### Method 2 
 Manual installation. Here we have two SIARD files and a related DDV package. We execute all these steps in a sequence. Note that we need to select and install each SIARD package. We have to choose to select the SIARD installer, however, the test cases are tested with DBPTK. But first, a dbDIPview package has to be selected as it keeps the information about which schemas need to be granted access rights. And the same package is also used for access activation.
 ```
 php admin/menu.php -s
@@ -147,21 +147,21 @@ php admin/menu.php -s
  ...
 ```
 #### Test case 4
-Scenario: The SIARD package contains only the structure of the database. The table content is in the EXT DDV package. A table is populated with the content of two CSV files.
+Scenario: The SIARD package contains only the structure of the database. The table content is in the DDV EXT package. A table is populated with the content of two CSV files.
 
 Functionalities: 
 * combinations of packages, 
 * SIARD file contains only the database structure, 
-* and tables stored as CSV files in an EXT DDV package.
+* and tables stored as CSV files in an DDV EXT package.
 
-Examine the contents of the ```TestAndDemo4``` folder and then build the EXT DDV package with table content and representation information. Follow the same steps as in the previous test case. Use arrows for navigation between commands. With an order file, the deployment and activation are simple. When we use the administrator menu, we must select and unpack the EXT DDV package, then select and deploy a SIARD package, and then upload the table content from EXT DDV. Before the activation, we can choose the redaction.
+Examine the contents of the ```TestAndDemo4``` folder and then build the DDV EXT package with table content and representation information. Follow the same steps as in the previous test case. Use arrows for navigation between commands. With an order file, the deployment and activation are simple. When we use the administrator menu, we must select and unpack the DDV EXT package, then select and deploy a SIARD package, and then upload the table content from DDV EXT. Before the activation, we can choose the redaction.
 
 #### Test case 5
 Scenario: Similar to the previous test case 4. Let's assume the AIP as our source of the packages is stored on the WORM device. Later we decide to update the viewer information. We do not change the original AIP, and we create a DDV package with updated queries. We also decide to add a VIEW now to be used with our new queries.
 
 Functionalities: 
 * combinations of packages, 
-* SIARD file with database structure, the tables are stored as CSV files in an EXT DDV package, 
+* SIARD file with database structure, the tables are stored as CSV files in an DDV EXT package, 
 * introducing of an additional DDV package with updated viewer configuration.
 
 Examine the contents of the ```TestAndDemo5``` folder and then build the DDV package with representation information. Follow the same steps as in previous test cases.

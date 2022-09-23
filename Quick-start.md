@@ -1,5 +1,5 @@
 ### First Installation
-Prerequisites: a dedicated server with Ubuntu (22.04, 20.04 or 18.04 LTS), Apache2, PHP, PostgreSQL, OpenJDK-8-JRE. Set up ```pg_hba.conf```, ```apache2.conf``` and ```postgresql.conf```. Create two database accounts: administrator (or use postgres) and end-user (e.g. ddvreader). Download the ZIP file from the master branch in GitHub and extract it in your $HOME, or simply use git:
+Prerequisites: a dedicated server with (e. g. Ubuntu 22.04 or 20.04 LTS), Apache2, PHP, PostgreSQL, OpenJDK-8-JRE. Set up ```pg_hba.conf```, ```apache2.conf``` and ```postgresql.conf```. Create two database accounts: administrator (or use postgres) and end-user (e.g. ddvreader). Download the ZIP file from the master branch in GitHub and extract it in your $HOME, or simply use git:
 
 ```
 $ cd ~ ; git clone https://github.com/dbdipview/dbdipview.git

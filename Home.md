@@ -12,7 +12,7 @@ Before exporting from the original environment into the archival format, we do n
 
 
 ## The Problem Statement and Motivation
-The goal of long term preservation of databases is to preserve their structure and content to keep them available permanently, as described by the Open Archival Information System (OAIS) reference model. Here, we cannot rely on original applications, as their maintenance would become an impossible task throughout a longer period. Fortunately, some tools enable us to archive this kind of content.
+The goal of long-term preservation of databases is to preserve their structure and content to keep them available permanently, as described by the Open Archival Information System (OAIS) reference model. We cannot rely on original applications, as their maintenance would become an impossible task throughout a longer period. Fortunately, some tools enable us to archive this kind of content.
 
 Apart from preserving the data, there is also a need to provide user-friendly access to the preserved information. The simple way is to study the (archived) documentation and then use a database management tool to execute appropriate queries. For an archival reading room, this is a difficult task because a technical expert must be available to assist the user.
  
@@ -20,12 +20,12 @@ One of the alternative solutions is to store these queries in a way that enables
 
 ## The Concept
 ### Preparation
-* The creator (or maintainer) exports data from the database and creates a Submission Information Package (SIP).
+* The creator (or maintainer) exports data from the database (as SIARD or CSV) and creates a Submission Information Package (SIP).
 * When the archives receive a SIP with database content, the archivist defines the typical use of the data by the future user. As a starting point, information from the creator is combined with available documentation.
 * The archivist prepares the SQL queries as part of the validation of the content in the package. The queries are stored in an XML file, together with other settings. In the process, the quality and usability of the data are tested.
-* If applicable, the archivist may create an additional SQL script to be executed when redaction of specific table columns will be needed during deployment.
+* If applicable, the archivist may create an additional SQL script to be executed when redaction of specific table columns will be needed during deployment, or VIEWs need to be created.
 * Finally, the archivist creates an additional access package with information on how to access the data. Both packages (content package and representation package) are referring to the same schemas. 
-* When acceptance testing is completed, the packages are stored for future use - with no need for further involvement of a database expert.
+* When acceptance testing is completed, the packages are stored for future use.
 ### Use
 * In a reading room environment, we use AIP content to restore the database by deploying the database preservation package to a database management system (DBMS).
 * We now activate the viewer package with representation information. More than one database can be activated and handled by the same tool in a DBMS and users can simply select the target database in a drop-down menu.
@@ -34,7 +34,7 @@ One of the alternative solutions is to store these queries in a way that enables
 
 ## The Benefits
 * The quality of ingested data in the SIP is tested during the pre-ingest and ingest process when we prepare the rendering information
-* After the ingest, no further expert involvement is needed for future use of the content because the tool is archival personnel friendly and allows unattended deployment
+* After the ingest, no further database expert involvement is needed for future use of the content because the tool is archival personnel friendly and allows unattended deployment
 * The configurable interface enables mimicking the reporting part of the original application
 * Links to external files are possible from column data
 * Table content and external files can be added to existing DIPp, thus eliminating the need for redeployment.

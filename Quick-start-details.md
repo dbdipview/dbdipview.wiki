@@ -1,6 +1,6 @@
 ### Deactivation of test and demo databases
 
-To get more familiar with the details, follow the step-by-step instructions below on how to work with ```menu.php```. But first, deactivate the test and demo databases as we will install them later manually to demonstrate various details:
+To get more familiar with the details, follow the step-by-step instructions below on how to work with ```menu.php```. But first, undeploy the test and demo databases as we will deploy them later manually to demonstrate various details:
 ```
 cd ~/dbdipview
 testing/run/run_all.sh -r
@@ -10,7 +10,7 @@ testing/run/run_all.sh -r
 A database can be stored in a separate SIARD package and the dbDIPview package (DDV) stores the representation information. Or, an extended viewer package (DDV EXT) contains the database data (CSV) and the representation information. More package combinations are possible for single access, but this is a typical and most simple scenario:
 
 * One viewer configuration package is created for one database. Nevertheless, it can be used with other databases with the same structure.
-* To prepare a viewer, we create ```queries.xml```, and a configuration file ```list.txt```. Both files will be part of dbDIPview viewer package.
+* To prepare a viewer, we create ```queries.xml```, and a configuration file ```list.xml```. Both files will be part of dbDIPview viewer package.
 
 ### Deployment of a single database
 The administration menu allows us to do step-by-step operations like:

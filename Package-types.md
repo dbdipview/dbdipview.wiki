@@ -1,4 +1,4 @@
-In order to install and access an archived database, at least one package needs to be selected and installed, i.e. an EXT DDV package. However, the typical use would consist of a SIARD and a DDV package. Different combinations as sets are possible, as shown below. For example, you may want to combine different parts of a larger database, replace a viewer, add redaction, etc. 
+In order to install and access an archived database, at least one package needs to be selected and installed, i.e. an EXT DDV package. However, the typical use would consist of a SIARD and a DDV package. Different sets of combinations are possible, as shown below. For example, you may want to combine different parts of a larger database, replace a viewer, add redaction, etc. 
 
 | Set 1 | Set 2 | Set 3     | etc. |   
 | ------| ------- | --------| ---- |
@@ -8,7 +8,7 @@ In order to install and access an archived database, at least one package needs 
 |       |         | EXT DDV |      |  
 |       |         | DDV     |      |  
 
-More packages can be used together in a combination to create a database Dissemination Information Package (DIP). In the production process, we will most probably use the Order XML configuration file with complete information about the set. In other cases, the administrator might decide to select the packages manually in the administration menu. We define the target database name at installation, but schema names are used with the queries and are therefore fixed and are part of structure definitions. Thus, more instances of a database (DB) can be installed on the same server.
+More packages can be used together in combination to create a database Dissemination Information Package (DIP). In the production process, we will most probably use the Order XML configuration file with complete information about the set. In other cases, the administrator might decide to select the packages manually in the administration menu. We define the target database name at installation, but schema names are used with the queries and are therefore fixed and part of structure definitions. Thus, more instances of a database (DB) can be installed on the same server.
 
 #### Package type: SIARD  
 * File extension: .siard  
@@ -22,9 +22,9 @@ database structure
 #### Package type: DDV (dbDIPview viewer package) 
 * File extension: .zip  
 * Number of packages: 0..1  
-This package is not mandatory with EXT DDV packages. With ore or more EXT DDV packages, if present, DDV viewer configuration will override the one from the EXT DDV packages  
+This package is not mandatory with EXT DDV packages. With one or more EXT DDV packages, if present, DDV viewer configuration will override the one from the EXT DDV packages  
 * Contains:  
-schema information (for enabling access to schemas from SIARD file)  
+schema information (for enabling access to schemas from SIARD file) 
 (optional) views  
 (optional) redacting information  
 viewer information (for SIARD or EXT DDV based databases)  

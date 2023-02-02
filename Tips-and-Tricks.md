@@ -15,11 +15,12 @@ In some scenarios, we are getting additional records from the creator for the sa
 
 In case there is a huge DIPp up and running, we might not want to delete it and re-deploy the packages from the new AIP. Fortunately, it is possible to incrementally deploy the new data only. Follow these simple steps: 
 
-- create `list001.xml`
-  Instead of 001, you can use your naming convention; allowed content are lines starting with keywords TABLE or BFILES
-- copy this file into the folder of the existing activated package, e.g. 
-  `dbdipview/records/DIP0unpacked/<viewer>/metadata`
-- copy data files (CSV files and compressed attachments) to 
-  `dbdipview/records/DIP0unpacked/<viewer>/data`
-- execute `menu.php` with an option that will allow you to select the additional list file and deploy the new data
-  `php menu.php -L`
+- create an additional xml file, e. g. `list001.xml`, use only elements with new content, i. e. tables and bfiles 
+- copy this file into the folder of the existing activated package, e. g.  
+  `dbdipview/records/DIP0unpacked/<viewer>/metadata` 
+- copy data files (CSV files and compressed attachments) to  
+  `dbdipview/records/DIP0unpacked/<viewer>/data` 
+- execute `menu.php -L`, this option will allow you to select the additional list file and deploy the new data  
+- select an existing container and (deployed) package name 
+- continue with command A to add new content - you will be prompted to select the additional xml file to be used 
+- additional content will now be added to the existing database container 

@@ -15,6 +15,10 @@ All databases that have been activated as "public" are shown in the database sel
 
 Set the loginModeLevel variable in ```www/config/confighdr.php``` to force access with the code.
 
+### What are the possibilities for redaction?
+
+If the ```redactdb.sql``` script is included as part of the package, it can be activated during the database setup. Set the attribute in the order XML file, or a special option in the menu. 
+
 ### What can be customized?
 ```admin/configa.php``` 
 > some initial system configuration  

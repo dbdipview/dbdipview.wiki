@@ -46,3 +46,4 @@ One of the alternative solutions is to store these queries in a way that enables
 * Database column descriptions are shown as infotip
 * Simple technology minimizes the dependencies and increases maintainability, technical robustness, and supportability for long-term use
 * PHP code simplifies security audit if it is requested before deployment into the archival environment
+* The viewer can be used by visually impaired (blind) users

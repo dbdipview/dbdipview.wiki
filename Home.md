@@ -8,8 +8,13 @@ dbDIPview provides parallel access to multiple archived databases for non-techni
 
 ![](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Description1.png)
 
-Before exporting from the original environment into the archival format, we do not need to make any modifications to the data  (de-normalization, creating additional views). Thus we preserve original data integrity. During ingest by the archives, an expert needs to validate the database package. In the process, the expert manually prepares the queries to show the content of the tables, as instructed by the creator. The queries are written in pure (portable) SQL and stored in an XML file. They also serve as proof that the information is well understood and described in the archives. The queries are stored in long-term storage as an access package for a related database AIP and thus enable future users to search the database using typical (parameterized) searches. Finally, when an end-user requests access, the archivist deploys the archived database and the access package. Now the user can use a menu to access the information without the assistance of an expert.  
+In the pre-ingest phase before exporting from the original environment into the archival format, we do not need to make any modifications to the data  (de-normalization, creating additional views). Thus we preserve original data integrity. 
 
+During ingest by the archives, an expert needs to validate the database package. As part of this Quality Assurance process, the queries are prepared that show the content of the tables, as instructed by the creator. The queries are written in pure (portable) SQL and stored in an XML file. The results of the queries (i. e. reports) serve as proof that the information is complete, well-understood, and described in the archives. 
+
+When the SIP is finally accepted, the queries are stored in long-term storage as an access package for a related database AIP and thus enable future users to search the database using typical (parameterized) searches and menus. 
+
+When an end-user requests access, the archivist deploys the archived database and the access package. Now the user can use a menu to access the information without the assistance of an expert.  
 
 ## The Problem Statement and Motivation
 The goal of long-term preservation of databases is to preserve their structure and content to keep them available permanently, as described by the Open Archival Information System (OAIS) reference model and ISO/TR 18492. We cannot rely on original applications, as their maintenance would become an impossible task for a longer period. Fortunately, some tools enable us to archive this kind of content.

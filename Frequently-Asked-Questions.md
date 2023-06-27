@@ -31,7 +31,6 @@ If the ```redactdb.sql``` script is included as part of the package, it can be a
 ```www/config.php```
 > some initial system configuration  
 > debug mode code  
-> default height of menu frame with available reports in pixels
 
 ```www/confighdr.php```
 > database selection mode (via dropdown, database/container pair or code)  

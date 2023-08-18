@@ -1,6 +1,6 @@
 These screenshots are a short extract from the Test and Demo environment. The regression test cases can be installed with a single command.  
 
-Database selection. Only databases marked as public are listed. The others are accessed with a token.
+Database selection. Only databases marked as public are listed. The others are only accessed with a token.
 
 ![Database selection](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Menu1.png)
 
@@ -36,6 +36,10 @@ Database column descriptions may be part of the original database configuration 
 
 ![ColumnDescriptions](https://github.com/dbdipview/dbdipview/blob/master/docs/images/ColumnDescription.png)
 
-A configurable multi-column view allows for customized rendering. Customized look&feel is based on a local CSS file.
+A configurable multi-column view allows for customized rendering. The customized look&feel is based on a local CSS file.
 
 ![Multi-column view](https://github.com/dbdipview/dbdipview/blob/master/docs/images/ListMC.png)
+
+Example of implementation of full-text search for smaller databases.
+
+![ColumnDescriptions](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Search6FullTextSimple.png)

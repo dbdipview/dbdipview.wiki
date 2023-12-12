@@ -1,5 +1,7 @@
 ### How do I write the queries?
-First, create a package (DDV or EXT DDV) with a dummy `queries.xml` file and deploy it. The first report that lists all the tables is already ready for use. 
+The tool `excel2queries.py` can be used that will create the initial version of `queries.xml`. This can be deployed immediately and then tested and modified in live (`dbdipview/www/data`) with needed improvements. In this scenario, the tables descriptions and other information need to be available in a spreadsheet file. Menus and reports are generated automatically, but manual intervention is needed.
+
+As an alternative, the long (manual) process is the following. First, create a package (DDV or EXT DDV) with a template `queries.xml` file and deploy it. The first report that lists all the tables is already ready for use. 
 - Now edit the queries file in the data `www/data` folder and check them immediately. You can get the queries from the original database environment or use a query builder. Imitate the original application or work on what is expected use in the future.
 - Use double-quote characters for the database objects to prevent any ambiguity. Start with simple SELECT * FROM ...
 - First, get the output that you want, and then decide which fields will be used for search criteria.

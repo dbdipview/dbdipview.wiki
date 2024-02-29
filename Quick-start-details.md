@@ -68,7 +68,7 @@ php packager/createPackage.php -s testing/TestAndDemo2 -t records/DIP0 -n TestAn
 The optional order file for this example is already prepared and we copy it into the DIP0 folder:
 
 ```
-cp testing/TestAndDemo2/package/order* records/DIP0/
+cp testing/TestAndDemo2/package/order_TestAndDemo2.xml records/DIP0/
 ```
 Now we are ready to deploy the DDV EXT package with the administrator menu.
 
@@ -123,7 +123,7 @@ php packager/createPackage.php -s testing/TestAndDemo3 -t records/DIP0 -n TestAn
 Copy the packages into the DIP0 folder. Also, the SIARD packages are copied there.
 ```
 cp testing/TestAndDemo3/package/TestAndDemo3* records/DIP0/
-cp testing/TestAndDemo3/package/order* records/DIP0/
+cp testing/TestAndDemo3/package/order_TestAndDemo3.xml records/DIP0/
 ```
 Now we start deployment with the administrator menu.
 
@@ -152,12 +152,12 @@ Scenario: The SIARD package contains only the structure of the database. The tab
 Functionalities: 
 * combinations of packages, 
 * SIARD file contains only the database structure, 
-* and tables stored as CSV files in an DDV EXT package.
+* tables content stored as CSV files in an DDV EXT package.
 
 Examine the contents of the ```TestAndDemo4``` folder and then build the DDV EXT package with table content and representation information. Follow the same steps as in the previous test case. Use arrows for navigation between commands. With an order file, the deployment and activation are simple. When we use the administrator menu, we must select and unpack the DDV EXT package, then select and deploy a SIARD package, and then upload the table content from DDV EXT. Before the activation, we can choose the redaction.
 
 #### Test case 5
-Scenario: Similar to the previous test case 4. Let's assume the AIP as our source of the packages is stored on the WORM device. Later we decide to update the viewer information. We do not change the original AIP, and we create a DDV package with updated queries. We also decide to add a VIEW now to be used with our new queries.
+Scenario: Similar to the previous test case 4. Let's assume the AIP as our source of the packages is stored on the WORM device. Later we decide to update the viewer information. We do not change the original AIP, and we create a DDV package with updated queries. We also add a VIEW to be used with our new queries.
 
 Functionalities: 
 * combinations of packages, 
@@ -167,7 +167,7 @@ Functionalities:
 Examine the contents of the ```TestAndDemo5``` folder and then build the DDV package with representation information. Follow the same steps as in previous test cases.
 
 #### Test case 6
-Scenario: A database is already up and running as a result of separate installation ( e.g. other TestAndDemo). We just want to use a separate access package (DDV) with a different set of queries.
+Scenario: A database is already up and running as a result of separate installation (in our case TestAndDemo4). We just want to use a separate access package (DDV) with a different set of queries.
 
 Functionalities: 
 * more combinations of packages,

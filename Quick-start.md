@@ -1,5 +1,5 @@
 ### First Installation
-Prerequisites: a dedicated server with (e. g. Ubuntu 22.04 or 20.04 LTS), Apache2, PHP, PostgreSQL, OpenJDK-8-JRE. Set up ```pg_hba.conf```, ```apache2.conf``` and ```postgresql.conf```. Create two database accounts: administrator (or use postgres) and end-user (e.g. ddvreader). Download the ZIP file from the master branch in GitHub and extract it in your $HOME, or simply use git:
+Prerequisites: a dedicated server with (e. g. Ubuntu 22.04 or 20.04 LTS), Apache2, PHP, PostgreSQL, Java JRE. Set up ```pg_hba.conf```, ```apache2.conf``` and ```postgresql.conf```. Create two database accounts: administrator (or use postgres) and end-user (e.g. ddvreader). Download the ZIP file from the master branch in GitHub and extract it in your $HOME, or simply use git:
 
 ```
 $ cd ~ ; git clone https://github.com/dbdipview/dbdipview.git
@@ -10,13 +10,13 @@ and we can already set Apache DocumentRoot on our test server:
 $ sudo chmod o+x ~ ; cd /var/www/html
 $ sudo ln -s ~/dbdipview/www dbdipview
 ```
-Now open the configuration file for the administration module ```configa.php``` and set the admin user name and password. Also, check the folder names and the path for the SIARD installer tool:
+Now open the configuration file for the administration module ```configa.php``` and set the database admin user name and password. Also, check the folder names and the path for the SIARD installer tool:
 ```
 $ cd ~/dbdipview/admin
 $ cp configa.php.template configa.php
 $ editor configa.php
 ```
-To enable access, edit ```config.php``` and set the end-user with read-only rights. Then, change the title text in the ```confighdr.php``` file. 
+To enable access, edit ```config.php``` and set the database end-user with read-only rights. Then, change the title text in the ```confighdr.php``` file. 
 ```
 $ cd ~/dbdipview/www/config
 $ cp config.php.template config.php
@@ -38,7 +38,7 @@ Initialization. Creating: /home/ddv/dbdipview/records/DIP0unpacked/
 Now you are ready to use dbDIPview. Let's continue with test and demo cases.
 
 ### Automated installation of all test and demo cases
-For the TestAndDemo databases, the creation of the packages and their installation are done with a single command. First, the old databases will be deactivated and removed, then the packages will be rebuilt. The packages will then be copied into the target folder, and finally, the databases will be deployed (i.e. "DIP available):
+For the TestAndDemo databases, the creation of the packages and their installation are done with a single command. First, the old databases will be deactivated and removed, then the packages will be rebuilt. The packages will then be copied into the target folder, and finally, the databases will be deployed:
 ```
 $ ~/dbdipview/testing/run/run_all.sh
 ```

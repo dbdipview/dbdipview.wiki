@@ -42,3 +42,11 @@ If the ```redactdb.sql``` script is included as part of the package, it can be a
 > logo1.png -- will be displayed on the top left corner  
 > logo2.png -- will be displayed at the centre  
 > logo3.png -- will be displayed on the top right
+
+### dbDIPview format identification?
+There is a naming convention for packages. Left part is archiv-specific, right part is:
+```*_ddv.zip``` (for DDV packages),
+```*.eddv.tar.gz``` (for EDDV packages).
+Besides, in each package there is a XML file ```about.xml``` with a line ```<type>dbDIPview</type>```.
+
+

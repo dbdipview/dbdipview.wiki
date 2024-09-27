@@ -30,7 +30,7 @@ In many cases, only ```<siard>``` and ```<viewer>``` packages will be used, but 
 		<siard>db1.siard</siard>
 		<siard>db2.siard</siard>
 	</siards>
-		<csv_packages>
+	<csv_packages>
 		<csv_package>packed_csv_files.zip</csv_package>
 	</csv_packages>
 	<viewers_extended>

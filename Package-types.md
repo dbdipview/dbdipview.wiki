@@ -1,17 +1,18 @@
-Three types of packages can be dealt with in our process:
-* DDV (Representation Information Package, RIP)
-* EXT DDV (RIP with database content)
-* SIARD (database content)
+These package types can be dealt with in our process:
+* DDV - Representation Information Package (RIP), i.e. viewer
+* EXT DDV - RIP with database content (CSV)
+* SIARD - database content
+* CSV - compressed CSV files
 
 In order to install and access an archived database, at least one package needs to be selected and installed, i.e. an EXT DDV package. However, the typical use would consist of a SIARD and a DDV package. Different sets of combinations are possible, as shown below. For example, you may want to combine different parts of a larger database, replace a viewer, add redaction, etc. 
 
-| Set 1 | Set 2 | Set 3     | etc. |   
-| ------| ------- | --------| ---- |
-| SIARD | EXT DDV | SIARD   |      | 
-| DDV   |         | SIARD   |      |  
-|       |         | EXT DDV |      |  
-|       |         | EXT DDV |      |  
-|       |         | DDV     |      |  
+| Set 1 | Set 2   | Set 3   | Set 4 | etc.   
+| ------| ------- | --------| ----  | ----
+| SIARD | EXT DDV | SIARD   | SIARD | 
+| DDV   |         | SIARD   | CSV   |  
+|       |         | EXT DDV | DDV   |  
+|       |         | EXT DDV |       |  
+|       |         | DDV     |       |  
 
 More packages can be used together in combination to create a database Dissemination Information Package (DIP). In the production process, an order XML configuration file is set with complete information. The administrator might also decide to select the packages manually in the administration menu. The target database name is set at installation, but schema names are used with the queries and are therefore fixed and part of structure definitions. Thus, more instances of a single archived database could be installed on the same server (e. g. rendered and non-rendered version).
 
@@ -47,6 +48,14 @@ This package is not needed with a pair consisting of SIARD and DDV packages. It 
 (optional) viewer information (needed if there is no DDV package)  
 * Created by: dbDIPview administrator  
 
+#### Package type: CSV files  
+* File extension: .zip or .tar 
+* The number of packages: 0..N  
+This package can also be combined with other packages, but at a DDV must be available with the viewer.  
+* Contains:  
+table data  
+* Created by: DB export tools, file archiver tools 
+
 #### Combining the packages
 The typical scenario is the one with a pair consisting of SIARD and DDV, but there may be a need for some other scenario as well. The self-explanatory examples are in the test suite:
 
@@ -57,7 +66,7 @@ The typical scenario is the one with a pair consisting of SIARD and DDV, but the
 | SIARD (DB content) + EXT DDV (e.g. with external files, viewer)     |              |
 | SIARD (DB content) + DDV (viewer)                                   |              |  
 | More SIARD packages + DDV (viewer)                                  | TestAndDemo3 |  
-| SIARD (empty DB) + EXT DDV (DB content, viewer)                     | TestAndDemo4 |  
+| SIARD (empty DB) + CSV (DB content) + DDV (viewer)                  | TestAndDemo4 |  
 | SIARD (empty DB) + EXT DDV (DB content, viewer) + DDV (with updated viewer) | TestAndDemo5 |  
 | DB already deployed + DDV (viewer)                                  | TestAndDemo6 |  
     

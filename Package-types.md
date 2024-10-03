@@ -2,7 +2,8 @@ These package types can be dealt with in our process:
 * DDV - Representation Information Package (RIP), i.e. viewer
 * EXT DDV - RIP with database content (CSV)
 * SIARD - database content
-* CSV - compressed CSV files
+* packed CSV - compressed CSV files (e.g. as exported from OAIS repository)
+* packed SIARD - compressed SIARD files
 
 In order to install and access an archived database, at least one package needs to be selected and installed, i.e. an EXT DDV package. However, the typical use would consist of a SIARD and a DDV package. Different sets of combinations are possible, as shown below. For example, you may want to combine different parts of a larger database, replace a viewer, add redaction, etc. 
 
@@ -48,13 +49,13 @@ This package is not needed with a pair consisting of SIARD and DDV packages. It 
 (optional) viewer information (needed if there is no DDV package)  
 * Created by: dbDIPview administrator  
 
-#### Package type: CSV files  
-* File extension: .zip or .tar 
+#### Package type: packed CSV or SIARD files  
+* File extension: .zip, .tar, .tar.gz 
 * The number of packages: 0..N  
 This package can also be combined with other packages, but at a DDV must be available with the viewer.  
 * Contains:  
 table data  
-* Created by: DB export tools, file archiver tools 
+* Created by: export from database tools 
 
 #### Combining the packages
 The typical scenario is the one with a pair consisting of SIARD and DDV, but there may be a need for some other scenario as well. The self-explanatory examples are in the test suite:

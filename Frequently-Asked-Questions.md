@@ -75,9 +75,7 @@ The input files are usually in a special subfolder below ```$DDV_DIR_PACKED``` (
 During the deployment, the extracted files will appear in the folder ```$DDV_DIR_UNPACKED```. After the deployment, the data subfolder can be removed, but the metadata subfolder needs to remain.
 
 ### dbDIPview format identification?
-There is a naming convention for packages. Left part is archiv-specific, right part is:
-```*_ddv.zip``` (for viewer only packages),
-```*.eddv.tar.gz``` (for viewer plus CSV content packages).
-In addition, each package contains an XML file ```about.xml``` with the line ```<type>dbDIPview</type>```.
+There is a naming convention for packages. Left part is archiv-specific and right part is: ```*_ddv.zip``` for viewer only packages, and 
+```*.eddv.tar.gz``` respectively for viewer plus CSV content packages. Each contains an XML file ```about.xml``` with the line ```<type>dbDIPview</type>```. External packages (obtained from AIP) with SIARD or CSV files use the naming conventions of your repository. However, it is advised that for each ingest project you use the same naming conventions, e.g. using the ingest number ```0001_...zip```, ```0001_...order.xml``` to enable easy overview when there are many databases (and files) managed on the same server.
 
 

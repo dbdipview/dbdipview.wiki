@@ -93,14 +93,25 @@ php admin/ordeploy.php -p TAD3/order_TestAndDemo3.xml
 ```
 
 #### Test case 4
-Scenario: The SIARD package contains only the structure of the database. The table content is in a separate package with compressed CSV files. A DDV package holds representation information.
+Scenario: The SIARD package contains only the structure of the database. The tables content is in a separate package with compressed CSV files. A DDV package holds representation information.
 
 Functionalities: 
 * a SIARD file  which contains only the database structure, 
 * a package with a compressed CSV files, 
 * redaction. 
 
-Before the activation, we can choose the redaction. Or perform a quick installation with an order file:
+We create a DDV package with option ```-a``` because the CSV files are mentioned in ```list.xml``` but not present in the package:
+```
+php packager/createPackage.php -s testing/TestAndDemo4 -t records/DIP0/TAD4 -n TestAndDemo3 -a -y
+```
+The warning will be shown that the CSV files are missing and the presence of the required files cannot be checked, not to mention the typos in file names. If you want to skip this warning, copy the files in the ```data``` folder. Because of ```-a``` option they will not be packed in the package (because we want to have them in a separate external package).
+
+As an alternative, the validation can also be done with this command:
+```
+php packager/createPackage.php -s testing/TestAndDemo4
+```
+
+Before the activation, we can choose the redaction. The we perform a quick installation with an order file:
 ```
 php admin/ordeploy.php -p TAD4/order_TestAndDemo4.xml
 ```

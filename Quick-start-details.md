@@ -43,14 +43,14 @@ php packager/createPackage.php -s testing/TestAndDemo2 -t records/DIP0/TAD2 -n T
 The order file for this example is already prepared and we copy it into the DIP0 folder:
 
 ```
-cp testing/TestAndDemo2/package/order_TestAndDemo2.xml records/DIP0/TAD2/
+cp testing/TestAndDemo2/package/TestAndDemo2_order.xml records/DIP0/TAD2/
 ```
 Now we are ready to deploy the DDV EXT package with the administrator menu.
 
 When we have automated order processing in place, at a certain stage, the content of the AIP is made available for deployment as a database DIP. Based on the actual reading room order a special configuration file should be created at this stage to enable quick installation with a single command, like in this example:
 
 ```
-php admin/ordeploy.php -p TAD2/order_TestAndDemo2.xml
+php admin/ordeploy.php -p TAD2/TestAndDemo2_order.xml
 ```
 You may also choose to process the order via the menu ```-o``` option:
 ```
@@ -85,11 +85,11 @@ php packager/createPackage.php -s testing/TestAndDemo3 -t records/DIP0/TAD3 -n T
 Copy the packages into the DIP0 folder. Also, the SIARD packages are copied there.
 ```
 cp testing/TestAndDemo3/package/TestAndDemo3* records/DIP0/TAD3/
-cp testing/TestAndDemo3/package/order_TestAndDemo3.xml records/DIP0/TAD3/
+cp testing/TestAndDemo3/package/TestAndDemo3_order.xml records/DIP0/TAD3/
 ```
 Now we start manual deployment with the administrator menu, or perform a quick installation with order file:
 ```
-php admin/ordeploy.php -p TAD3/order_TestAndDemo3.xml
+php admin/ordeploy.php -p TAD3/TestAndDemo3_order.xml
 ```
 
 #### Test case 4
@@ -113,7 +113,7 @@ php packager/createPackage.php -s testing/TestAndDemo4
 
 Before the activation, we can choose the redaction. The we perform a quick installation with an order file:
 ```
-php admin/ordeploy.php -p TAD4/order_TestAndDemo4.xml
+php admin/ordeploy.php -p TAD4/TestAndDemo4_order.xml
 ```
 
 #### Test case 5
@@ -126,7 +126,7 @@ Functionalities:
 
 Examine the contents of the ```TestAndDemo5``` folder and then build the DDV package with representation information. Follow the same steps as in previous test cases. Installation with order file:
 ```
-php admin/ordeploy.php -p TAD5/order_TestAndDemo5.xml
+php admin/ordeploy.php -p TAD5/TestAndDemo5_order.xml
 ```
 
 #### Test case 6
@@ -138,7 +138,7 @@ Functionalities:
 
 Examine the contents of the ```TestAndDemo6``` folder and then build the DDV package with representation information. Follow the same steps as in previous test cases. Installation with order file:
 ```
-php admin/ordeploy.php -p TAD6/order_TestAndDemo6.xml
+php admin/ordeploy.php -p TAD6/TestAndDemo6_order.xml
 ```
 
 ### Use of menu options

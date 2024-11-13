@@ -39,16 +39,18 @@ One of the alternative solutions is to store these queries in a way that enables
 
 ## The Benefits
 * The quality of ingested data in the SIP is tested during the pre-ingest and ingest process when we prepare the rendering information
+* Separation of data objects and information about how to access and render the database
 * After the ingest, no further database expert involvement is needed for future use of the content because the tool is archival personnel friendly and allows unattended deployment
 * The configurable interface enables mimicking the reporting part of the original application
 * Links to external files (LOBs) are possible from column data
 * Table content and external files can be added to existing DIP, thus eliminating the need for redeployment o huge DIPs.
 * Database restoration can be done from SIARD files (via external tools SIARD Suite or DBPTK) or packages with CSV files or combined
+* Data objects for database restoration (SIARD and CSV files and LOB packages) can be separate files or in content of some packages; thus there is no need to extract AIP content before database deployment is triggered 
 * Redaction of database tables can be configured as part of representation information to be carried out during deployment
 * Preconfigured end-user friendly browser user interface
 * The end-user can download the result of a query as a CSV file
 * It is possible to combine and link the results, i.e., jump from one report to another one with detailed information
 * Database column descriptions are shown as infotip
-* Simple technology minimizes the dependencies and increases maintainability, technical robustness, and supportability for long-term use
+* Minimized external dependencies approach promotes maintainability, technical robustness, and supportability for long-term use
 * PHP code simplifies security audit if it is requested before deployment into the archival environment
-* The viewer can be used by visually impaired (blind) users
+* Accessibility for visually impaired users

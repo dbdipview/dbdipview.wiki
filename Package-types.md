@@ -1,11 +1,12 @@
 These package types can be dealt with in our process:
 * DDV - Representation Information Package (RIP), i.e. viewer
 * EXT DDV - RIP with database content (CSV)
-* SIARD - database content
-* packed CSV - compressed CSV files (e.g. as exported from OAIS repository)
-* packed SIARD - compressed SIARD files
+* SIARD files - database content (or database structure only)
+* packed SIARD files
+* packed CSV files (compressed CSV files, e.g. as exported from OAIS repository)
+* LOB packages or packed LOB packages
 
-In order to install and access an archived database, at least one package needs to be selected and installed, i.e. an EXT DDV package. However, the typical use would consist of a SIARD and a DDV package. Different sets of combinations are possible, as shown below. For example, you may want to combine different parts of a larger database, replace a viewer, add redaction, etc. 
+In order to install and access an archived database, at least one package needs to be selected and installed, i.e. an EXT DDV package. The most simple scenario consists of a SIARD and a DDV package. Different sets of combinations are possible, as shown below. For example, you may want to combine different parts of a larger database, replace a viewer, add redaction, etc. 
 
 | Set 1 | Set 2   | Set 3   | Set 4 | etc.   
 | ------| ------- | --------| ----  | ----

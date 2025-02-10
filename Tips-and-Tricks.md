@@ -9,20 +9,28 @@ As an alternative, the long (manual) process is the following. First, create a p
 - Note that the same package with representation information can be used with different data packages if they have the same structure. 
 - Do not forget to copy the queries from `www/data` before you uninstall that database. 
 - When typing commands in `menu.php` becomes time-consuming, create an `order.xml` file.
-- Do not forget to check the Test and Demo examples!
+- Do not forget to check out the Test and Demo examples!
 
 ### DIPp incremental update
 
-In some scenarios, we are getting additional records from the creator for the same database. For example, we are receiving CSV files periodically. Then, we can create a new ext DDV package, or update the existing one. In the latter case, the main change would be in the `list.xml` file, where we add lines with new CSV and attachments files. The structure of the CSV data should not differ from the previous CSV files. When we create them from the original system we need to take care that only new data are exported.
+It's possible to upload data to an existing, deployed database. This is necessary in several situations, such as:
+ * **Disk space constraints:** 
+The server may have limited disk space, making full re-deployment impractical.
+ * **Periodic data updates:** 
+New records may be received periodically from the data creator (e.g., as CSV files and attachments). 
 
-In case there is a huge DIPp up and running, we might not want to delete it and re-deploy the packages from the new AIP. Fortunately, it is possible to incrementally deploy the new data only. Follow these simple steps: 
+While recreating the entire DDV package is an option (updating the `list.xml` file and adding the new CSV and attachment files), it's often inefficient, especially for large databases. In some scenarios, we are getting additional records from the creator for the same database. It's crucial that the structure of the new CSV data is consistent with the existing configuration. When exporting new data from the source system, ensure that only new records are included. To avoid deleting and redeploying the entire DIPp from a new AIP, we can incrementally deploy only the new data. Use a descriptive SUFFIX (e.g., `001`, `_2007`) to identify the update package. The following steps outline the incremental deployment process.
 
-- create an additional xml file, e. g. `list001.xml`, use only elements with new content, i. e. tables and bfiles 
-- copy this file into the folder of the existing activated package, e. g.  
+- The database is already deployed and is running; or we created an empty DDV package that has been used to deploy the empty database
+- Create additional xml file, e.g. `list_1969-1972.xml`, set only elements with new content, i.e. tables and bfiles 
+- Copy it into the folder of the existing activated package, 
   `dbdipview/records/DIP0unpacked/<viewer>/metadata` 
-- copy data files (CSV files and compressed attachments) to  
+- Copy data files (CSV files and compressed attachments),  e.g. `invoices_1969-1972.csv`, to 
   `dbdipview/records/DIP0unpacked/<viewer>/data` 
-- execute `menu.php -L`, this option will allow you to select the additional list file and deploy the new data  
-- select an existing container and (deployed) package name 
-- continue with command A to add new content - you will be prompted to select the additional xml file to be used 
-- additional content will now be added to the existing database container 
+- Run `php admin/menu.php -L`
+- Select existing container and (deployed) package name 
+- Continue with option A to add new content - you will be prompted to select the additional list xml file to be used 
+- Additional content will now be added to the existing database container 
+- The files from `dbdipview/records/DIP0unpacked/<viewer>/data` can now be deleted because we do not need them any more
+
+In this scenario the order file will keep the configuration only for the first version of the database and any additional content will be deployed as described above. If the content of additional `list` files is added to the `list.xml`, the ext DDV package can also be rebuilt with complete content. 

@@ -21,7 +21,7 @@ The regression test cases with prepared folder structure and viewer information 
 The examples are available in folder ```testing```. More details about the test packages content are here: [Package-types](../Package-types). For real database content ingest projects, other folders will be used. For deployment, we will use the default folder as defined in configuration (```$DDV_DIR_PACKED```) , however each database will have its own subfolder (TAD2, TAD3, ...).
 
 #### Test case 2
-Scenario: Creation of an extended viewer package (DDV EXT) with database data and viewer information. There is no SIARD package involved, no packed SIARD files and no packed CSV files, and a package with LOB files.
+User story: CSV files are used to store database content and there is no SIARD package involved. An extended viewer package (DDV EXT) with database data and representation information is created. Different packages are used for attachment files. An external package with LOB files is also used.
 
 Functionalities: 
 * use of queries, 
@@ -33,16 +33,17 @@ Functionalities:
 * use of a VIEW, 
 * database column descriptions are shown as infotip, 
 * use of multiple-column view and pre-set default view,
-* a section with control reports for easier overview (number or records per table, show each table). 
+* a section with control reports for easier overview (number or records per table, show each table),
+* use of -a option because of an extra external file (filesInZip.zip). 
 
 After examining the contents of the ```TestAndDemo2``` folder, you could try to modify the ```queries.xml```. Then you can validate the content:
 ```
-php packager/createPackage.php -s testing/TestAndDemo2
+php packager/createPackage.php -s testing/TestAndDemo2 -a
 ```
 Now we will build an extended viewer package (DDV EXT). It contains the data from the ```data``` folder and configuration information from the ```metadata``` folder. As a target folder (location for all deployment input files), we use ```records/DIP0/TAD2```:
 
 ```
-php packager/createPackage.php -s testing/TestAndDemo2 -t records/DIP0/TAD2 -n TestAndDemo2
+php packager/createPackage.php -s testing/TestAndDemo2 -t records/DIP0/TAD2 -n TestAndDemo2 -a
 ```
 The order file for this example is already prepared and we copy it into the DIP0 folder, together with the external files (note that ```run_all.sh``` copies these files as part of the test procedure):
 
@@ -68,7 +69,7 @@ php admin/menu.php -o
 ```
 
 #### Test case 3
-Scenario: We have two SIARD files (one as a file, another as a file in a package) that are both deployed to a single database, and a viewer package (DDV) with viewer information to be used with this database content.
+User story: A database has been exported as two SIARD files. One is available as a file, another as a file in a package. Both are deployed to a single database. A viewer package (DDV) with representation information to be used with this database content.
 
 Functionalities:  
 * a SIARD file and a package with a compressed SIARD file, 
@@ -96,7 +97,7 @@ php admin/ordeploy.php -p TAD3/TestAndDemo3_order.xml
 ```
 
 #### Test case 4
-Scenario: The SIARD package contains only the structure of the database. The tables content is in a separate package with compressed CSV files. A DDV package holds representation information.
+User story: We cannot use SIARD for database contents. The SIARD package contains only the structure of the database. The tables content is in a separate package with compressed CSV files. A DDV package holds representation information.
 
 Functionalities: 
 * a SIARD file  which contains only the database structure, 
@@ -123,12 +124,12 @@ php admin/ordeploy.php -p TAD4/TestAndDemo4_order.xml
 ```
 
 #### Test case 5
-Scenario: Like the previous test case 4. Let's assume the AIP as our source of the packages is stored on the WORM device. Later we decide to update the viewer information. We do not change the original AIP, and we create a DDV package with updated queries. We also add a VIEW to be used with our new queries.
+User story: Similar to the previous test case. Let's assume the AIP as our source of the packages is stored on the WORM device. Later we decide to update the representation information. We do not change the original AIP, and we re-create a DDV package with updated queries. We also add a VIEW to be used with our new queries.
 
 Functionalities: 
 * combinations of packages, 
 * SIARD file with database structure, the tables are stored as CSV files in an DDV EXT package (all borrowed from TestCase4 and prepared by ```run_all.sh```), 
-* introducing of an additional DDV package with updated viewer configuration.
+* introducing of an additional DDV package with updated viewer configuration, this DDV prevails during installation.
 
 Examine the contents of the ```TestAndDemo5``` folder and then build the DDV package with representation information. Follow the same steps as in previous test cases. Copy the order file:
 ```
@@ -141,7 +142,7 @@ php admin/ordeploy.php -p TAD5/TestAndDemo5_order.xml
 ```
 
 #### Test case 6
-Scenario: A database is already up and running as a result of separate installation (in our case TestAndDemo4). We just want to use a separate access package (DDV) with a different set of queries.
+User story: A database is already up and running as a result of separate installation (in our case TestAndDemo4). We want to use a separate access package (DDV) with a different set of queries.
 
 Functionalities: 
 * more combinations of packages,

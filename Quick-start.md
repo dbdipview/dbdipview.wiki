@@ -1,5 +1,5 @@
 ### Installation
-Prerequisites: a dedicated server with (e. g. Ubuntu 24.04 or 22.04 LTS), Apache2, PHP, PostgreSQL, Java JRE. Set up ```pg_hba.conf```, ```apache2.conf``` and ```postgresql.conf```. Create two database accounts: administrator (or use postgres) and end-user (e.g. ddvreader). Download the ZIP file from the master branch in GitHub and extract it in your $HOME, or simply use git:
+Prerequisites: a dedicated server with (e. g. Ubuntu 24.04 or 22.04 LTS), Apache2, PHP, PostgreSQL, Java JRE. Set up ```pg_hba.conf```, ```apache2.conf``` and ```postgresql.conf```. Create two database accounts: administrator (e.g. ddvadmin) or simply use postgres, and read-only user (e.g. ddvreader). Download the ZIP file from the master branch in GitHub and extract it in your $HOME, or use git:
 
 ```
 $ cd ~ ; git clone https://github.com/dbdipview/dbdipview.git
@@ -10,7 +10,7 @@ and we can already set Apache DocumentRoot on our test server:
 $ sudo chmod o+x ~ ; cd /var/www/html
 $ sudo ln -s ~/dbdipview/www dbdipview
 ```
-Now open the configuration file for the administration module ```configa.php``` and set the database admin user name and password. Also, check the folder names and the path for the SIARD installer tool:
+Now open the configuration file for the administration module ```configa.php``` and set the database administration user name and password. Also, check the folder names and the path for the SIARD installer tool:
 ```
 $ cd ~/dbdipview/admin
 $ cp configa.php.template configa.php
@@ -40,6 +40,7 @@ Now you are ready to use dbDIPview. Let's continue with test and demo cases.
 ### Automated deployment of all test and demo cases
 For the TestAndDemo databases, the creation of the packages and their deployment are done with a single command. First, the old databases will be deactivated and removed, then the packages will be rebuilt. The packages will then be copied into the target folder, and finally, the databases will be deployed:
 ```
+$ chmod +x ./testing/run/run_all.sh
 $ ./testing/run/run_all.sh
 ```
 Now you can open http://yourHostName/dbdipview in the browser and check the viewer with any of the TestAndDemo databases. You can familiarize yourself with the various options offered by the application, or even modify the test cases and deploy them again with ```run_all.sh```. This time you can use verbose option ```-v``` to get a better overview. 
@@ -58,4 +59,4 @@ The third possibility is to use database and viewer names: http://yourHostName/d
 
 The entry point mode can be configured in the ```confighdr.php``` based on security requirements. For example, set loginMenuLevel to 2 to force access with the token.
 
-For some scenarios, it may be beneficial that a database can be installed in more than one instance (e.g. redacted and complete), or different viewers need to be used for the same database (e.g. simple and advanced).
+For some scenarios, it may be beneficial that a database can be installed in more than one instance (e.g. redacted and complete), or different viewers need to be used for the same database.

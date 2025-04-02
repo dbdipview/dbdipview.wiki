@@ -48,7 +48,7 @@ php packager/createPackage.php -s testing/TestAndDemo2 -t records/DIP0/TAD2 -n T
 The order file for this example is already prepared and we copy it into the DIP0 folder, together with the external files (note that ```run_all.sh``` copies these files as part of the test procedure):
 
 ```
-cp testing/TestAndDemo3/package/TestAndDemo2* records/DIP0/TAD2/
+cp testing/TestAndDemo2/package/TestAndDemo2* records/DIP0/TAD2/
 ```
 Now we are ready to deploy the DDV EXT package with the administrator menu.
 
@@ -87,7 +87,8 @@ Examine the contents of the ```TestAndDemo3``` folder and then build the DDV pac
 ```
 php packager/createPackage.php -s testing/TestAndDemo3 -t records/DIP0/TAD3 -n TestAndDemo3
 ```
-Copy the order file and external files into the DIP0 folder. Also, the SIARD packages are copied there.
+Copy the order file and external files into the DIP0 folder. Also, the SIARD packages are copied there. If you already
+exectued run_all.sh, it created links as part of a test scenario.
 ```
 cp testing/TestAndDemo3/package/TestAndDemo3* records/DIP0/TAD3/
 ```

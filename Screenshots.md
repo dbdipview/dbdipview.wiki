@@ -1,8 +1,14 @@
 These screenshots are a short extract from the Test and Demo environment. The regression test cases can be installed with a single command.  
 
-Database selection. Only databases marked as public are listed. The others are only accessed with a token.
+Database selection with a dropdown menu with publicly accessible databases. The others are only accessed with a token.
 
 ![Database selection](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Menu1.png)
+
+Database selection. Select with container and viewer (a single database can be installed into more containers). Visual customization.
+
+![Database selection](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Menu2.png)
+
+Database selection. Only databases marked as public are listed. The others are only accessed with a token.
 
 For a selected database, a menu with available queries is shown. On the right, the additional metadata from two sources can be displayed. This can be useful information for the end user.
 

@@ -38,12 +38,12 @@ Functionalities:
 
 After examining the contents of the ```TestAndDemo2``` folder, you could try to modify the ```queries.xml```. Then you can validate the content:
 ```
-php packager/createPackage.php -s testing/TestAndDemo2 -a
+./packager/createPackage.php -s testing/TestAndDemo2 -a
 ```
 Now we will build an extended viewer package (DDV EXT). It contains the data from the ```data``` folder and configuration information from the ```metadata``` folder. As a target folder (location for all deployment input files), we use ```records/DIP0/TAD2```:
 
 ```
-php packager/createPackage.php -s testing/TestAndDemo2 -t records/DIP0/TAD2 -n TestAndDemo2 -a
+./packager/createPackage.php -s testing/TestAndDemo2 -t records/DIP0/TAD2 -n TestAndDemo2 -a
 ```
 The order file for this example is already prepared and we copy it into the DIP0 folder, together with the external files (note that ```run_all.sh``` copies these files as part of the test procedure):
 
@@ -55,11 +55,11 @@ Now we are ready to deploy the DDV EXT package with the administrator menu.
 When we have automated order processing in place, at a certain stage, the content of the AIP is made available for deployment as a database DIP. Based on the actual reading room order a special configuration file should be created at this stage to enable quick installation with a single command, like in this example:
 
 ```
-php admin/ordeploy.php -p TAD2/TestAndDemo2_order.xml
+./admin/ordeploy.php -p TAD2/TestAndDemo2_order.xml
 ```
 You may also choose to process the order via the menu ```-o``` option:
 ```
-php admin/menu.php -o
+./admin/menu.php -o
  dbDIPview administration tool
  c  Show current configuration
  os (Order) select
@@ -85,16 +85,16 @@ Functionalities:
 Examine the contents of the ```TestAndDemo3``` folder and then build the DDV package with representation information:
 
 ```
-php packager/createPackage.php -s testing/TestAndDemo3 -t records/DIP0/TAD3 -n TestAndDemo3
+./packager/createPackage.php -s testing/TestAndDemo3 -t records/DIP0/TAD3 -n TestAndDemo3
 ```
 Copy the order file and external files into the DIP0 folder. Also, the SIARD packages are copied there. If you already
-exectued run_all.sh, it created links as part of a test scenario.
+executed ```run_all.sh```, it created links as part of a test scenario.
 ```
 cp testing/TestAndDemo3/package/TestAndDemo3* records/DIP0/TAD3/
 ```
 Now we start manual deployment with the administrator menu, or perform a quick installation with order file:
 ```
-php admin/ordeploy.php -p TAD3/TestAndDemo3_order.xml
+./admin/ordeploy.php -p TAD3/TestAndDemo3_order.xml
 ```
 
 #### Test case 4
@@ -107,13 +107,13 @@ Functionalities:
 
 We create a DDV package with option ```-a``` because the CSV files are mentioned in ```list.xml``` but not present in the package:
 ```
-php packager/createPackage.php -s testing/TestAndDemo4 -t records/DIP0/TAD4 -n TestAndDemo3 -a -y
+./packager/createPackage.php -s testing/TestAndDemo4 -t records/DIP0/TAD4 -n TestAndDemo3 -a -y
 ```
 The warning will be shown that the CSV files are missing, and the presence of the required files cannot be checked, not to mention the typos in file names. If you want to skip this warning, copy the files in the ```data``` folder. Because of ```-a``` option they will not be packed in the package (because we want to have them in a separate external package).
 
 As an alternative, the validation can also be done with this command:
 ```
-php packager/createPackage.php -s testing/TestAndDemo4
+./packager/createPackage.php -s testing/TestAndDemo4
 ```
 Copy the order file and external files into the DIP0 folder:
 ```
@@ -121,7 +121,7 @@ cp testing/TestAndDemo4/package/TestAndDemo4* records/DIP0/TAD4/
 ```
 Before the activation, we can choose the redaction. The we perform a quick installation with an order file:
 ```
-php admin/ordeploy.php -p TAD4/TestAndDemo4_order.xml
+./admin/ordeploy.php -p TAD4/TestAndDemo4_order.xml
 ```
 
 #### Test case 5
@@ -151,7 +151,7 @@ Functionalities:
 
 Examine the contents of the ```TestAndDemo6``` folder and then build the DDV package with representation information. Follow the same steps as in previous test cases. Installation with order file:
 ```
-php admin/ordeploy.php -p TAD6/TestAndDemo6_order.xml
+./admin/ordeploy.php -p TAD6/TestAndDemo6_order.xml
 ```
 
 ### Use of menu options
@@ -164,7 +164,7 @@ Generally, we will work with order files and ```ordeploy.php``` utility. However
 
 We execute the menu options following the desired workflow. Different package types and workflows are possible. Available workflows:
 ```
-php admin/menu.php -h
+./admin/menu.php -h
 Usage: php menu.php [OPTIONS]
    -o         order workflow
    -e         extended DDV package workflow
@@ -174,11 +174,11 @@ Usage: php menu.php [OPTIONS]
 ```
 All available options can be shown with option -a:
 ```
-php admin/menu.php -a
+./admin/menu.php -a
 ```
 Manual installation is usually used for testing the new packages step by step. In the stage of preparing a new package, it is convenient to have some control and feedback for each step. If redaction is enabled (as is the case in this example), we can trigger it before activating access. Extended package (as in TestAndDemo2):
 ```
-php admin/menu.php -e
+./admin/menu.php -e
  dbDIPview administration tool 
  c  Show current configuration
  d  Enter database container name
@@ -192,7 +192,7 @@ php admin/menu.php -e
 
 Manual installation for the case where we have two SIARD files and a related DDV package (as in TestAndDemo3). We execute all these steps in a sequence. Note that we need to select and install each SIARD package with a selected SIARD installer, e.g. DBPTK. But first, a dbDIPview package has to be selected as it keeps the information about which schemas need to be granted access rights. And the same package is also used for access activation.
 ```
-php admin/menu.php -s
+./admin/menu.php -s
  dbDIPview administration tool 
  c  Show current configuration
  d  Enter database container name

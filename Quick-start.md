@@ -28,7 +28,7 @@ $ editor confighdr.php
 Start the administrator menu for the first time and let it complete the setup. For example:
 ```
 $ cd ~/dbdipview
-$ php admin/menu.php
+$ ./admin/menu.php
 Initialization. Creating: /home/ddv/dbdipview/www/data/
 Initialization. Creating: /home/ddv/dbdipview/admin/siard/
 Initialization. Creating: /home/ddv/dbdipview/www/data/config.json
@@ -40,7 +40,6 @@ Now you are ready to use dbDIPview. Let's continue with test and demo cases.
 ### Automated deployment of all test and demo cases
 For the TestAndDemo databases, the creation of the packages and their deployment are done with a single command. First, the old databases will be deactivated and removed, then the packages will be rebuilt. The packages will then be copied into the target folder, and finally, the databases will be deployed:
 ```
-$ chmod +x ./testing/run/run_all.sh
 $ ./testing/run/run_all.sh
 ```
 Now you can open http://yourHostName/dbdipview in the browser and check the viewer with any of the TestAndDemo databases. You can familiarize yourself with the various options offered by the application, or even modify the test cases and deploy them again with ```run_all.sh```. This time you can use verbose option ```-v``` to get a better overview. 

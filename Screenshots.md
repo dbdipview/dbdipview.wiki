@@ -4,7 +4,7 @@ Database selection with a dropdown menu with publicly accessible databases. The 
 
 ![Database selection](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Menu1.png)
 
-Database selection. Select with container and viewer (a single database can be installed into more containers). Visual customization.
+Database selection. Select with container and viewer (a single database can be installed into more containers). The customized look&feel is based on a local CSS file and three additional image files.
 
 ![Database selection](https://github.com/dbdipview/dbdipview/blob/master/docs/images/Menu2.png)
 
@@ -45,6 +45,10 @@ Database column descriptions may be part of the original database configuration 
 A configurable multi-column view allows for customized rendering. The customized look&feel is based on a local CSS file.
 
 ![Multi-column view](https://github.com/dbdipview/dbdipview/blob/master/docs/images/ListMC.png)
+
+Multi-column view with four columns setting.
+
+![Multi-column view](https://github.com/dbdipview/dbdipview/blob/master/docs/images/ListMC4.png)
 
 Example of implementation of full-text search for smaller databases.
 

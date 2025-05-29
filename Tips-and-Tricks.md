@@ -1,17 +1,3 @@
-### How do I write the queries?
-The tool `tools/configPrep` creates the initial version of metadata folder files of a dbDIPview package (`queries.xml`, `list.xml`, `createdb.sql`, and `createdb01.xml`). Also menus, initial reports and control reports are generated automaticall. These initial versions of the files need to be reviewed and manually improved. The files can be used immediately for creation of the package.
-
-The input can be one or more SIARD files, or a spreadsheet file with tables descriptions and other information. In the scenario with SIARD format, a spreadsheet configuration file is also generated during the process. Now, we manually improve this configuration file (e.g. remove columns to be displayed, or add search parameters and dictionaries) and re-run the program and select this file as an input. This last step is repeated more times until we are satisfied with the enhanced configuration files will be created. See `in_demo` folder for two examples. Each sheet is a base for creation of one main report (e.g. show all IDs) and a detailed report (about selected ID) with more sub-reports for the same object (e.g. ID).
-
-In the next stage we will edit configuration files. We will improve the `queries.xml` file by removing unnecessary reports and adding new reports. The file can be tested and modified in live (folder `dbdipview/www/data`) with needed improvements. 
-
-- Edit the queries file in the data `www/data` folder and check them immediately. You can get the queries from the original database environment or use a query builder. Imitate the original application or work on what is expected use in the future.
-- Use double-quote characters for the database objects to prevent any ambiguity.
-- Compare the results with the original application, and let the original user (the creator) test your work.
-- Do not forget to copy the queries from `www/data` before you uninstall that database. 
-- When typing commands in `menu.php` becomes time-consuming, create an `order.xml` file `ordeploy.php` instead.
-- Do not forget to check out the Test and Demo examples!
-
 ### DIPp incremental update
 
 It's possible to upload data to an existing, deployed database. This is necessary in several situations, such as:
